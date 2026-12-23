@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "DownloadEvent": {
+      "title": "DownloadEvent",
+      "description": "Tracks APK download events for analytics and counter metrics",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 128 },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "userAgent": { "type": "string", "maxLength": 256 }
+      },
+      "required": ["id", "fileName", "timestamp"]
+    },
+    "ContactFeedback": {
+      "title": "ContactFeedback",
+      "description": "User feedback messages submitted from the site",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "message": { "type": "string", "maxLength": 1000, "minLength": 2 },
+        "email": { "type": "string", "format": "email", "maxLength": 256 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/downloads/{downloadId}": {
+      "schema": "DownloadEvent",
+      "description": "Log of APK downloads"
+    },
+    "/feedback/{feedbackId}": {
+      "schema": "ContactFeedback",
+      "description": "User feedback and inquiries"
+    }
+  }
+}

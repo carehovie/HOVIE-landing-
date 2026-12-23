@@ -1,0 +1,6 @@
+{
+  "name": "HOVIE",
+  "description": "Stream movies and TV shows in 4K HDR with zero subscriptions and zero ads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

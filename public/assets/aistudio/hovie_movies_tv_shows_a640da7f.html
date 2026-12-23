@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" style="background:#000000;color:#F5F5F7;color-scheme:dark;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>HOVIE — Movies &amp; TV Shows</title>
+  <!-- Self-contained URL-encoded inline SVG Favicon & Apple Touch Icon (zero 404s) -->
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Cdefs%3E%3ClinearGradient id='s1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f8f9fb'/%3E%3Cstop offset='.5' stop-color='%23b5b8bf'/%3E%3Cstop offset='1' stop-color='%23787c84'/%3E%3C/linearGradient%3E%3ClinearGradient id='r1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5a63'/%3E%3Cstop offset='.45' stop-color='%23d4111e'/%3E%3Cstop offset='1' stop-color='%234a0208'/%3E%3C/linearGradient%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='0' y='0' width='1000' height='1000'%3E%3Crect width='1000' height='1000' fill='%23fff'/%3E%3Cpath d='M408 408 L592 508 L408 614 Z' fill='%23000' stroke='%23000' stroke-width='26' stroke-linejoin='round'/%3E%3C/mask%3E%3C/defs%3E%3Cpath d='M88 248 Q160 88 332 26 V492 Q196 588 88 712 Z' fill='url(%23s1)'/%3E%3Cpath d='M674 218 Q768 88 922 26 V638 L674 432 Z' fill='url(%23r1)'/%3E%3Cpath d='M88 966 Q244 868 332 724 V840 Q218 938 88 966 Z' fill='%232e0105'/%3E%3Cpath d='M88 712 Q155 572 378 492 L422 638 Q226 764 88 966 Z' fill='url(%23r1)'/%3E%3Cpath mask='url(%23m)' d='M332 402 Q346 276 394 292 Q548 348 680 418 Q848 518 922 642 V818 Q842 930 674 974 V690 Q668 626 594 634 Q456 668 332 724 Z' fill='url(%23s1)'/%3E%3Cpath d='M408 408 L592 508 L408 614 Z' fill='none' stroke='%23d9dce2' stroke-width='18' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link id="apple-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Crect width='1000' height='1000' rx='220' fill='%23000'/%3E%3Cdefs%3E%3ClinearGradient id='s1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f8f9fb'/%3E%3Cstop offset='.5' stop-color='%23b5b8bf'/%3E%3Cstop offset='1' stop-color='%23787c84'/%3E%3C/linearGradient%3E%3ClinearGradient id='r1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5a63'/%3E%3Cstop offset='.45' stop-color='%23d4111e'/%3E%3Cstop offset='1' stop-color='%234a0208'/%3E%3C/linearGradient%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='0' y='0' width='1000' height='1000'%3E%3Crect width='1000' height='1000' fill='%23fff'/%3E%3Cpath d='M408 408 L592 508 L408 614 Z' fill='%23000' stroke='%23000' stroke-width='26' stroke-linejoin='round'/%3E%3C/mask%3E%3C/defs%3E%3Cg transform='translate(100,100) scale(0.8)'%3E%3Cpath d='M88 248 Q160 88 332 26 V492 Q196 588 88 712 Z' fill='url(%23s1)'/%3E%3Cpath d='M674 218 Q768 88 922 26 V638 L674 432 Z' fill='url(%23r1)'/%3E%3Cpath d='M88 966 Q244 868 332 724 V840 Q218 938 88 966 Z' fill='%232e0105'/%3E%3Cpath d='M88 712 Q155 572 378 492 L422 638 Q226 764 88 966 Z' fill='url(%23r1)'/%3E%3Cpath mask='url(%23m)' d='M332 402 Q346 276 394 292 Q548 348 680 418 Q848 518 922 642 V818 Q842 930 674 974 V690 Q668 626 594 634 Q456 668 332 724 Z' fill='url(%23s1)'/%3E%3Cpath d='M408 408 L592 508 L408 614 Z' fill='none' stroke='%23d9dce2' stroke-width='18' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Plus Jakarta Sans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            display: ['Bebas Neue', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            crimson: '#E50914',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-pure: #000000;
+      --bg-card: #0a0a0f;
+      --bg-elevated: #111114;
+      --text-main: #F5F5F7;
+      --text-muted: #A1A1AA;
+      --accent: #E50914;
+      --nav-height: 64px;
+      --marquee-gap: 18px;
+      --ott-gap: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-pure);
+      color: var(--text-main);
+      color-scheme: dark;
+      font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    :focus-visible {
+      outline: 2px solid #E50914;
+      outline-offset: 2px;
+    }
+
+    /* Hidden SVG defs host: NEVER display:none so Safari/WebKit & Chrome keep filters/masks active */
+    .svg-defs-host {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       ZERO-404 3D METALLIC BRUSHED-SILVER & CRIMSON HOVIE LOGO
+    ============================================================ */
+    .hovie-logo-frame {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--logo-size, 32px);
+      height: var(--logo-size, 32px);
+      flex: 0 0 var(--logo-size, 32px);
+      aspect-ratio: 1 / 1;
+      pointer-events: none;
+      user-select: none;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .hovie-logo-svg,
+    .hovie-logo-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .hovie-logo-intro { --logo-size: 112px; }
+    @media (min-width: 640px) { .hovie-logo-intro { --logo-size: 142px; } }
+
+    .hovie-logo-nav { --logo-size: 32px; }
+    .hovie-logo-appstore { --logo-size: 56px; }
+    @media (min-width: 640px) { .hovie-logo-appstore { --logo-size: 70px; } }
+
+    .hovie-logo-morph { --logo-size: 22px; }
+    @media (min-width: 640px) { .hovie-logo-morph { --logo-size: 24px; } }
+
+    .hovie-logo-modal { --logo-size: 92px; }
+    .hovie-logo-privacy { --logo-size: 28px; }
+    .hovie-logo-footer { --logo-size: 22px; }
+
+    /* Sibling ambient radial crimson halo */
+    .logo-radial-glow {
+      position: absolute;
+      inset: -34%;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(28px);
+      background: radial-gradient(circle, rgba(229, 9, 20, 0.48) 0%, rgba(229, 9, 20, 0.14) 45%, transparent 72%);
+    }
+
+    /* Wordmark Pairings */
+    .hovie-wordmark-nav {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      font-size: 1.12rem;
+      color: #E50914;
+    }
+
+    .hovie-wordmark-compact {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      font-size: 0.78rem;
+      color: #E50914;
+    }
+
+    .hovie-wordmark-display {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      line-height: 1;
+      color: #F5F5F7;
+    }
+
+    /* Ambient dark cinema glow */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 42% at 50% -10%, rgba(229, 9, 20, 0.16), transparent 65%),
+        radial-gradient(circle 480px at 88% 36%, rgba(229, 9, 20, 0.06), transparent 70%),
+        radial-gradient(circle 420px at 10% 72%, rgba(255, 255, 255, 0.025), transparent 70%);
+    }
+
+    /* Fixed 2px top crimson scroll progress & soft-refresh shimmer bar */
+    #top-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 110;
+      pointer-events: none;
+      background: linear-gradient(90deg, #b80610 0%, #e50914 55%, #ff5b66 100%);
+      box-shadow: 0 0 12px rgba(229, 9, 20, 0.75);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    #top-progress-bar.shimmer {
+      animation: topBarShimmer 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes topBarShimmer {
+      0% { transform: scaleX(0.06); opacity: 1; }
+      65% { transform: scaleX(0.95); opacity: 1; }
+      100% { transform: scaleX(1); opacity: 0.9; }
+    }
+
+    /* Fixed 64px Minimal Navbar */
+    #navbar {
+      height: calc(var(--nav-height) + env(safe-area-inset-top, 0px));
+      padding-top: env(safe-area-inset-top, 0px);
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    #navbar.scrolled {
+      background: rgba(0, 0, 0, 0.88);
+      border-bottom-color: rgba(255, 255, 255, 0.11);
+    }
+
+    /* ~0.95s GPU-accelerated Intro Overlay */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.34s ease;
+      will-change: opacity;
+    }
+
+    #intro-overlay.intro-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-beam {
+      position: absolute;
+      width: 3px;
+      height: 0;
+      background: linear-gradient(to bottom, transparent, #e50914, #ff6b74, #e50914, transparent);
+      box-shadow: 0 0 42px 10px rgba(229, 9, 20, 0.72);
+      animation: introBeamSweep 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes introBeamSweep {
+      0% { height: 0; opacity: 0; transform: scaleX(1); }
+      40% { height: 70vh; opacity: 1; transform: scaleX(1.3); }
+      100% { height: 110vh; opacity: 0; transform: scaleX(14); }
+    }
+
+    .intro-brand {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      transform: scale(0.86);
+      animation: introBrandIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes introBrandIn {
+      0% { opacity: 0; transform: scale(0.84) translate3d(0, 8px, 0); }
+      65% { opacity: 1; transform: scale(1.02) translate3d(0, 0, 0); }
+      100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+    }
+
+    /* Reveal system with safety fallback */
+    .reveal-up {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Glowing Crimson Dot */
+    .crimson-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #E50914;
+      box-shadow: 0 0 10px rgba(229, 9, 20, 0.95);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.85); }
+    }
+
+    /* Pause animations cleanly when tab hidden or off-screen */
+    body.tab-hidden .ott-track,
+    body.tab-hidden .marquee-track,
+    body.tab-hidden .crimson-pulse-dot,
+    .is-offscreen .ott-track,
+    .is-offscreen .marquee-track {
+      animation-play-state: paused !important;
+    }
+
+    /* ============================================================
+       CLASSIC PREMIUM APPLE APP STORE-STYLE PRODUCT HEADER CARD
+    ============================================================ */
+    .appstore-card-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4px 16px 18px;
+    }
+
+    @media (min-width: 640px) {
+      .appstore-card-wrap {
+        padding: 8px 24px 24px;
+      }
+    }
+
+    .appstore-card {
+      position: relative;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(24, 24, 28, 0.86) 0%, rgba(12, 12, 15, 0.84) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 24px 60px rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .appstore-card {
+        padding: 26px 32px;
+      }
+    }
+
+    .appstore-icon-glow {
+      position: absolute;
+      left: -28px;
+      top: -32px;
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(229, 9, 20, 0.24) 0%, rgba(229, 9, 20, 0.06) 48%, transparent 72%);
+      filter: blur(30px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .appstore-main-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .appstore-main-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+
+    .appstore-header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .appstore-header-left {
+        gap: 22px;
+      }
+    }
+
+    .appstore-squircle {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      flex: 0 0 84px;
+      border-radius: 22.5%;
+      background: #09090C;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .appstore-squircle {
+        width: 102px;
+        height: 102px;
+        flex: 0 0 102px;
+      }
+    }
+
+    .appstore-squircle-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 56%);
+    }
+
+    .appstore-info {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .appstore-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .appstore-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #F5F5F7;
+    }
+
+    @media (min-width: 640px) {
+      .appstore-title {
+        font-size: 28px;
+      }
+    }
+
+    .appstore-subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #A1A1AA;
+    }
+
+    .appstore-desc {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #D4D4D8;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      .appstore-desc {
+        font-size: 14.5px;
+        white-space: nowrap;
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .appstore-action-col {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .appstore-action-col {
+        align-items: center;
+      }
+    }
+
+    .appstore-dl-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      min-width: 144px;
+      width: 100%;
+      padding: 0 26px;
+      border: 0;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #F4121D 0%, #E50914 55%, #C80711 100%);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        0 8px 24px rgba(229, 9, 20, 0.42);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.2s ease;
+    }
+
+    @media (min-width: 640px) {
+      .appstore-dl-btn {
+        width: auto;
+      }
+    }
+
+    .appstore-dl-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.32) 50%, transparent 100%);
+      transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .appstore-dl-btn:hover {
+        transform: translate3d(0, -1px, 0);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.42),
+          0 12px 30px rgba(229, 9, 20, 0.56);
+        filter: brightness(1.06);
+      }
+
+      .appstore-dl-btn:hover::after {
+        left: 140%;
+      }
+    }
+
+    .appstore-dl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .appstore-dl-caption {
+      margin: 7px 0 0;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #9CA3AF;
+      letter-spacing: 0.01em;
+    }
+
+    .appstore-divider {
+      position: relative;
+      z-index: 1;
+      height: 1px;
+      width: 100%;
+      margin: 20px 0 16px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    @media (min-width: 640px) {
+      .appstore-divider {
+        margin: 24px 0 18px;
+      }
+    }
+
+    .appstore-meta-strip {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .appstore-meta-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .appstore-meta-item {
+      flex: 1 0 auto;
+      min-width: 110px;
+      padding: 2px 14px;
+      text-align: center;
+      position: relative;
+    }
+
+    .appstore-meta-item:first-child { padding-left: 4px; }
+    .appstore-meta-item:last-child { padding-right: 4px; }
+
+    .appstore-meta-item + .appstore-meta-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .appstore-meta-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8E8E93;
+      margin-bottom: 4px;
+    }
+
+    .appstore-meta-value {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #F5F5F7;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       EXACT 10 OFFICIAL OTT SQUIRCLE ICONS (AUTO RIGHT-SWIPE)
+    ============================================================ */
+    .ott-viewport {
+      position: relative;
+      width: 100%;
+      overflow-x: clip;
+      padding-top: 48px;
+      padding-bottom: 24px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+
+    .ott-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      will-change: transform;
+      backface-visibility: hidden;
+      animation: ottSwipeRight 32s linear infinite;
+    }
+
+    .ott-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: var(--ott-gap);
+      padding-right: var(--ott-gap);
+    }
+
+    @media (hover: hover) {
+      .ott-viewport:hover .ott-track,
+      .ott-viewport:focus-within .ott-track {
+        animation-play-state: paused;
+      }
+    }
+
+    @keyframes ottSwipeRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0%, 0, 0); }
+    }
+
+    .ott-tile {
+      position: relative;
+      flex-shrink: 0;
+      width: 76px;
+      height: 76px;
+      padding: 0;
+      border-radius: 22%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #000000;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      overflow: visible;
+    }
+
+    @media (min-width: 640px) {
+      .ott-tile {
+        width: 94px;
+        height: 94px;
+      }
+    }
+
+    .ott-svg-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+      display: block;
+    }
+
+    .ott-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ott-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 38%, transparent 55%, rgba(0, 0, 0, 0.18) 100%);
+      opacity: 0.35;
+      transition: opacity 0.26s ease;
+    }
+
+    /* Floating tooltip positioned ABOVE icon so never clipped below */
+    .ott-tooltip {
+      position: absolute;
+      left: 50%;
+      top: -36px;
+      transform: translate3d(-50%, 6px, 0);
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(17, 17, 20, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F5F5F7;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.72);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ott-tile:hover,
+      .ott-tile:focus-visible {
+        transform: translate3d(0, -6px, 0) scale(1.07);
+        border-color: rgba(255, 255, 255, 0.45);
+        box-shadow: 0 18px 34px rgba(0, 0, 0, 0.8), 0 0 22px rgba(229, 9, 20, 0.28);
+        z-index: 20;
+      }
+
+      .ott-tile:hover .ott-sheen,
+      .ott-tile:focus-visible .ott-sheen {
+        opacity: 0.9;
+      }
+
+      .ott-tile:hover .ott-tooltip,
+      .ott-tile:focus-visible .ott-tooltip {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    /* ============================================================
+       FOUR SEAMLESS ALTERNATING AUTO-SCROLLING POSTER ROWS
+    ============================================================ */
+    .marquee-viewport {
+      position: relative;
+      width: 100%;
+      overflow-x: clip;
+      padding: 26px 0 42px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: stretch;
+      width: max-content;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: stretch;
+      flex-shrink: 0;
+      gap: var(--marquee-gap);
+      padding-right: var(--marquee-gap);
+    }
+
+    .marquee-left { animation: marqueeLeft 42s linear infinite; }
+    .marquee-right { animation: marqueeRight 46s linear infinite; }
+    .marquee-left-fast { animation: marqueeLeft 38s linear infinite; }
+    .marquee-right-fast { animation: marqueeRight 44s linear infinite; }
+
+    @media (hover: hover) {
+      .marquee-viewport:hover .marquee-track,
+      .marquee-viewport:focus-within .marquee-track {
+        animation-play-state: paused;
+      }
+    }
+
+    @keyframes marqueeLeft {
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes marqueeRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0%, 0, 0); }
+    }
+
+    /* Top 10 Rank Item */
+    .rank-item {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      flex-shrink: 0;
+      padding-left: 34px;
+    }
+
+    @media (min-width: 640px) {
+      .rank-item { padding-left: 44px; }
+    }
+
+    .rank-number {
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      font-family: 'Bebas Neue', 'Inter', sans-serif;
+      font-size: 96px;
+      line-height: 0.82;
+      color: #000000;
+      -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.72);
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      letter-spacing: -0.02em;
+      transition: -webkit-text-stroke-color 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .rank-number { font-size: 122px; }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .rank-item:hover .rank-number {
+        -webkit-text-stroke-color: #E50914;
+      }
+    }
+
+    /* Poster Card */
+    .poster-card {
+      position: relative;
+      flex-shrink: 0;
+      aspect-ratio: 2 / 3;
+      width: 146px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0a0a0f;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      user-select: none;
+      z-index: 2;
+      backface-visibility: hidden;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .poster-card { width: 174px; }
+    }
+
+    .poster-img {
+      opacity: 1;
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      backface-visibility: hidden;
+    }
+
+    .poster-img.is-swapping {
+      opacity: 0.25;
+    }
+
+    .poster-drawer {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 28px 10px 10px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.78) 58%, transparent 100%);
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .poster-card:hover {
+        transform: translate3d(0, -8px, 0) scale(1.06);
+        border-color: rgba(229, 9, 20, 0.75);
+        box-shadow: 0 20px 36px rgba(0, 0, 0, 0.85), 0 0 22px rgba(229, 9, 20, 0.28);
+        z-index: 20;
+      }
+
+      .poster-card:hover .poster-drawer,
+      .poster-card:focus-visible .poster-drawer {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* ============================================================
+       250vh STICKY 3D CINEMA-TO-SMARTPHONE MORPH SHOWCASE
+    ============================================================ */
+    .showcase-track {
+      position: relative;
+      height: 250vh;
+      width: 100%;
+      overflow-x: clip;
+    }
+
+    .showcase-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      padding: 72px 16px 24px;
+    }
+
+    #morph-device {
+      position: relative;
+      background: #0a0a0f;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.92), 0 0 60px rgba(229, 9, 20, 0.14);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: width, height, border-radius, transform;
+    }
+
+    .morph-pill {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(17, 17, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
+      will-change: transform, opacity;
+    }
+
+    /* Smooth Modals */
+    .smooth-modal {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.24s ease;
+    }
+
+    .smooth-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .smooth-modal .modal-panel {
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+      will-change: transform, opacity;
+    }
+
+    .smooth-modal.is-open .modal-panel {
+      transform: scale(1) translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+    /* Dedicated Full-Page Privacy Policy View */
+    #privacy-page {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background: #000000;
+      z-index: 40;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1), transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #privacy-page.is-open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .privacy-glow {
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 360px;
+      pointer-events: none;
+      background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(229, 9, 20, 0.16), transparent 70%);
+    }
+
+    /* Footer Privacy Link underline animation */
+    .footer-privacy-link {
+      position: relative;
+      display: inline-block;
+      transition: color 0.2s ease;
+    }
+
+    .footer-privacy-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background: #E50914;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.22s ease;
+    }
+
+    .footer-privacy-link:hover { color: #F5F5F7; }
+    .footer-privacy-link:hover::after { transform: scaleX(1); }
+
+    /* Bottom Toast Notification */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 160;
+      transform: translate3d(-50%, 16px, 0);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #toast.is-visible {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ott-track,
+      .marquee-track,
+      .intro-beam,
+      .intro-brand,
+      .crimson-pulse-dot,
+      #top-progress-bar.shimmer {
+        animation: none !important;
+      }
+      .reveal-up {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      #intro-overlay { display: none !important; }
+    }
+  </style>
+</head>
+<body style="background:#000000;color:#F5F5F7;">
+  <!-- ============================================================
+       MASTER INLINE 3D METALLIC BRUSHED-SILVER & CRIMSON LOGO SYMBOL
+       (Zero external requests, zero 404s, explicit filter/mask units)
+  ============================================================ -->
+  <svg class="svg-defs-host" aria-hidden="true">
+    <defs>
+      <filter id="hovie-brushed-silver" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.72" numOctaves="2" seed="7" result="noise" />
+        <feColorMatrix type="matrix" in="noise" result="grayNoise"
+          values="0.33 0.33 0.33 0 0
+                  0.33 0.33 0.33 0 0
+                  0.33 0.33 0.33 0 0
+                  0    0    0    0.16 0" />
+        <feComposite in="grayNoise" in2="SourceGraphic" operator="in" result="clippedNoise" />
+        <feBlend mode="multiply" in="SourceGraphic" in2="clippedNoise" />
+      </filter>
+
+      <linearGradient id="hovie-silver-left" x1="0%" y1="0%" x2="100%" y2="85%">
+        <stop offset="0%" stop-color="#f8f9fb" />
+        <stop offset="28%" stop-color="#d7d9de" />
+        <stop offset="56%" stop-color="#a4a7ae" />
+        <stop offset="80%" stop-color="#75787f" />
+        <stop offset="100%" stop-color="#e9ebef" />
+      </linearGradient>
+
+      <linearGradient id="hovie-silver-crossbar" x1="0%" y1="10%" x2="100%" y2="95%">
+        <stop offset="0%" stop-color="#eef0f3" />
+        <stop offset="22%" stop-color="#ffffff" />
+        <stop offset="48%" stop-color="#b9bcc3" />
+        <stop offset="76%" stop-color="#7a7e86" />
+        <stop offset="100%" stop-color="#e3e5ea" />
+      </linearGradient>
+
+      <linearGradient id="hovie-crimson-top" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ff6b72" />
+        <stop offset="18%" stop-color="#e51925" />
+        <stop offset="46%" stop-color="#b80a16" />
+        <stop offset="78%" stop-color="#6e040b" />
+        <stop offset="100%" stop-color="#2e0105" />
+      </linearGradient>
+
+      <linearGradient id="hovie-crimson-wrap" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#4a0208" />
+        <stop offset="30%" stop-color="#9c0812" />
+        <stop offset="56%" stop-color="#dc1622" />
+        <stop offset="74%" stop-color="#ff6b72" />
+        <stop offset="100%" stop-color="#6e040b" />
+      </linearGradient>
+
+      <linearGradient id="hovie-crimson-hollow" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#070001" />
+        <stop offset="55%" stop-color="#240104" />
+        <stop offset="100%" stop-color="#5c0309" />
+      </linearGradient>
+
+      <linearGradient id="hovie-bevel-top" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0d0e11" />
+        <stop offset="100%" stop-color="#2c2f34" />
+      </linearGradient>
+
+      <linearGradient id="hovie-bevel-bottom" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#e7e9ed" />
+        <stop offset="100%" stop-color="#7a7d82" />
+      </linearGradient>
+
+      <mask id="hovie-cutout-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+        <rect width="1000" height="1000" fill="#ffffff" />
+        <path d="M 408 408 L 592 508 L 408 614 Z" fill="#000000" stroke="#000000" stroke-width="28" stroke-linejoin="round" />
+      </mask>
+
+      <symbol id="hovie-logo-mark" viewBox="0 0 1000 1000">
+        <path d="M 88 248 Q 160 88 332 26 L 332 492 Q 196 588 88 712 Z" fill="url(#hovie-silver-left)" filter="url(#hovie-brushed-silver)" />
+        <path d="M 92 250 Q 162 92 328 32" fill="none" stroke="#ffffff" stroke-width="5" stroke-opacity="0.9" stroke-linecap="round" />
+        <path d="M 90 250 L 90 704" fill="none" stroke="#f0f2f5" stroke-width="3" stroke-opacity="0.55" />
+
+        <path d="M 674 218 Q 768 88 922 26 L 922 638 L 674 432 Z" fill="url(#hovie-crimson-top)" />
+        <path d="M 676 218 Q 768 92 918 32" fill="none" stroke="#ffbfc3" stroke-width="5" stroke-opacity="0.92" stroke-linecap="round" />
+        <path d="M 676 220 L 676 430" fill="none" stroke="#220003" stroke-width="4" stroke-opacity="0.7" />
+
+        <path d="M 88 966 Q 244 868 332 724 L 332 840 Q 218 938 88 966 Z" fill="url(#hovie-crimson-hollow)" />
+        <path d="M 90 964 Q 218 936 330 838" fill="none" stroke="#d81925" stroke-width="4" stroke-linecap="round" />
+
+        <path d="M 88 712 Q 155 572 378 492 L 422 638 Q 226 764 88 966 Z" fill="url(#hovie-crimson-wrap)" />
+        <path d="M 92 710 Q 158 574 374 494" fill="none" stroke="#ffd2d5" stroke-width="4" stroke-opacity="0.88" stroke-linecap="round" />
+
+        <g mask="url(#hovie-cutout-mask)">
+          <path d="M 332 402 Q 346 276 394 292 Q 548 348 680 418 Q 848 518 922 642 L 922 818 Q 842 930 674 974 L 674 690 Q 668 626 594 634 Q 456 668 332 724 Z" fill="url(#hovie-silver-crossbar)" filter="url(#hovie-brushed-silver)" />
+          <path d="M 396 296 Q 546 350 678 420 Q 842 518 918 640" fill="none" stroke="#ffffff" stroke-width="5" stroke-opacity="0.72" stroke-linecap="round" />
+        </g>
+
+        <path d="M 408 408 L 592 508 L 408 614 Z" fill="none" stroke="url(#hovie-bevel-top)" stroke-width="26" stroke-linejoin="round" opacity="0.92" />
+        <path d="M 408 408 L 592 508 L 408 614 Z" fill="none" stroke="url(#hovie-bevel-bottom)" stroke-width="14" stroke-linejoin="round" />
+        <path d="M 412 612 L 588 510" fill="none" stroke="#ffffff" stroke-width="4" stroke-opacity="0.88" stroke-linecap="round" />
+        <path d="M 410 412 L 410 610" fill="none" stroke="#484b52" stroke-width="4" stroke-opacity="0.7" stroke-linecap="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Ambient Background Glow -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Fixed 2px Top Crimson Scroll Progress & Soft-Refresh Shimmer Bar -->
+  <div id="top-progress-bar" aria-hidden="true"></div>
+
+  <!-- ~0.95s Intro Overlay (removed from DOM after finish; skipped on #privacy) -->
+  <div id="intro-overlay" aria-hidden="true">
+    <div class="intro-beam"></div>
+    <div class="intro-brand">
+      <div class="relative flex items-center justify-center">
+        <div class="logo-radial-glow"></div>
+        <span class="hovie-logo-frame hovie-logo-intro" data-hovie-logo-slot></span>
+      </div>
+      <span class="hovie-wordmark-display text-2xl sm:text-3xl">HOVIE</span>
+    </div>
+  </div>
+
+  <!-- LANDING VIEW -->
+  <div id="landing-page" class="relative z-10 min-h-screen flex flex-col">
+    <!-- Fixed 64px Minimal Navbar (LOGO + BOLD CRIMSON WORDMARK ONLY) -->
+    <header id="navbar" class="fixed inset-x-0 top-0 z-50">
+      <div class="mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+        <a
+          href="#top"
+          id="hovie-brand-btn"
+          aria-label="HOVIE Home"
+          class="inline-flex items-center gap-2.5 rounded-lg"
+        >
+          <span class="hovie-logo-frame hovie-logo-nav" data-hovie-logo-slot></span>
+          <span class="hovie-wordmark-nav">HOVIE</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Compact Highlight Strip Cleanly Cleared Below Fixed 64px Navbar -->
+    <section class="reveal-up relative z-10 w-full px-4" style="padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px) + 22px);">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0a0a0f]/90 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#F5F5F7] shadow-lg sm:text-sm">
+          <span class="crimson-pulse-dot" aria-hidden="true"></span>
+          No need subscription
+        </span>
+        <span class="h-1.5 w-1.5 rounded-full bg-[#E50914] shadow-[0_0_8px_rgba(229,9,20,0.9)]" aria-hidden="true"></span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0a0a0f]/90 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#F5F5F7] shadow-lg sm:text-sm">
+          <svg class="h-3.5 w-3.5 text-[#E50914]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          No ads
+        </span>
+      </div>
+    </section>
+
+    <!-- Classic Premium App Store-Style Product Card -->
+    <section class="reveal-up relative z-10 w-full pt-3" aria-label="HOVIE App Details">
+      <div class="appstore-card-wrap">
+        <div class="appstore-card">
+          <div class="appstore-icon-glow" aria-hidden="true"></div>
+
+          <div class="appstore-main-row">
+            <div class="appstore-header-left">
+              <div class="appstore-squircle">
+                <span class="hovie-logo-frame hovie-logo-appstore" data-hovie-logo-slot></span>
+                <span class="appstore-squircle-sheen" aria-hidden="true"></span>
+              </div>
+
+              <div class="appstore-info">
+                <div class="appstore-title-row">
+                  <h1 class="appstore-title">HOVIE</h1>
+                  <svg class="h-5 w-5 shrink-0 text-[#E50914]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2.25l2.42 1.85 3.04-.09 1.03 2.86 2.52 1.72-.85 2.92.85 2.92-2.52 1.72-1.03 2.86-3.04-.09L12 21.75l-2.42-1.85-3.04.09-1.03-2.86-2.52-1.72.85-2.92-.85-2.92 2.52-1.72 1.03-2.86 3.04.09L12 2.25z" />
+                    <path d="M10.45 15.2l-2.6-2.6 1.25-1.25 1.35 1.35 4.45-4.45 1.25 1.25-5.7 5.7z" fill="#FFFFFF" />
+                  </svg>
+                </div>
+                <p class="appstore-subtitle">Movies &amp; TV Shows</p>
+                <p class="appstore-desc">Stream movies and series in 4K with zero subscriptions and zero ads.</p>
+              </div>
+            </div>
+
+            <div class="appstore-action-col">
+              <button type="button" data-open-download class="appstore-dl-btn">
+                <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+                </svg>
+                <span>Download</span>
+              </button>
+              <p class="appstore-dl-caption">Free &middot; Android APK</p>
+            </div>
+          </div>
+
+          <div class="appstore-divider" aria-hidden="true"></div>
+
+          <div class="appstore-meta-strip" role="list" aria-label="App Specifications">
+            <div class="appstore-meta-item" role="listitem">
+              <span class="appstore-meta-label">Category</span>
+              <span class="appstore-meta-value">Entertainment</span>
+            </div>
+            <div class="appstore-meta-item" role="listitem">
+              <span class="appstore-meta-label">Price</span>
+              <span class="appstore-meta-value">Free</span>
+            </div>
+            <div class="appstore-meta-item" role="listitem">
+              <span class="appstore-meta-label">Subscription</span>
+              <span class="appstore-meta-value">None</span>
+            </div>
+            <div class="appstore-meta-item" role="listitem">
+              <span class="appstore-meta-label">Ads</span>
+              <span class="appstore-meta-value">No Ads</span>
+            </div>
+            <div class="appstore-meta-item" role="listitem">
+              <span class="appstore-meta-label">Quality</span>
+              <span class="appstore-meta-value">4K HDR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Official OTT Platform Squircle Icons Row (Directly BELOW App Store Card, Auto Right-Swipe) -->
+    <section class="reveal-up relative z-10 w-full observe-marquee" aria-label="Official OTT Platforms">
+      <div class="ott-viewport">
+        <div id="ott-marquee-track" class="ott-track"></div>
+      </div>
+    </section>
+
+    <!-- Four Seamless Alternating Auto-Scrolling Poster Rows -->
+    <main class="reveal-up relative z-10 flex-1 space-y-4 pt-2 pb-10 sm:space-y-6">
+      <section class="observe-marquee" aria-label="Top 10 Today">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 class="text-lg font-bold tracking-tight text-[#F5F5F7] sm:text-xl">Top 10 Today</h2>
+        </div>
+        <div class="marquee-viewport">
+          <div id="row-top10" class="marquee-track marquee-left"></div>
+        </div>
+      </section>
+
+      <section class="observe-marquee" aria-label="Hindi Hits">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 class="text-lg font-bold tracking-tight text-[#F5F5F7] sm:text-xl">Hindi Hits</h2>
+        </div>
+        <div class="marquee-viewport">
+          <div id="row-hindi" class="marquee-track marquee-right"></div>
+        </div>
+      </section>
+
+      <section class="observe-marquee" aria-label="Popular Movies">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 class="text-lg font-bold tracking-tight text-[#F5F5F7] sm:text-xl">Popular Movies</h2>
+        </div>
+        <div class="marquee-viewport">
+          <div id="row-movies" class="marquee-track marquee-left-fast"></div>
+        </div>
+      </section>
+
+      <section class="observe-marquee" aria-label="TV Shows">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 class="text-lg font-bold tracking-tight text-[#F5F5F7] sm:text-xl">TV Shows</h2>
+        </div>
+        <div class="marquee-viewport">
+          <div id="row-tv" class="marquee-track marquee-right-fast"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 250vh Sticky Scroll-Scrubbed 3D Cinema-to-Smartphone Morph Showcase -->
+    <section id="showcase-section" class="showcase-track relative z-10" aria-label="HOVIE App Preview">
+      <div class="showcase-sticky">
+        <div class="relative mx-auto flex w-full max-w-6xl flex-col items-center justify-center gap-4 lg:flex-row">
+          <!-- Mobile/Tablet Top Feature Pills -->
+          <div class="flex flex-wrap items-center justify-center gap-2 lg:hidden">
+            <span class="morph-pill rounded-full px-3 py-1 text-[11px] font-semibold text-[#F5F5F7]">4K Playback</span>
+            <span class="morph-pill rounded-full px-3 py-1 text-[11px] font-semibold text-[#F5F5F7]">Hindi &amp; English</span>
+            <span class="morph-pill rounded-full px-3 py-1 text-[11px] font-semibold text-[#F5F5F7]">Offline Watch</span>
+          </div>
+
+          <!-- Desktop Left Floating Pills -->
+          <div class="hidden w-52 flex-col items-end gap-5 pr-4 lg:flex">
+            <span id="desk-pill-1" class="morph-pill rounded-full px-4 py-2 text-xs font-semibold text-[#F5F5F7] opacity-0">4K Playback</span>
+            <span id="desk-pill-2" class="morph-pill rounded-full px-4 py-2 text-xs font-semibold text-[#F5F5F7] opacity-0">Hindi &amp; English</span>
+            <span id="desk-pill-3" class="morph-pill rounded-full px-4 py-2 text-xs font-semibold text-[#F5F5F7] opacity-0">Offline Watch</span>
+          </div>
+
+          <!-- Morphing Cinema Frame -> Borderless Android Smartphone -->
+          <div id="morph-device" style="width: 340px; height: 210px; border-radius: 18px;">
+            <div id="morph-cinema-view" class="absolute inset-0 flex flex-col justify-between bg-[#0a0a0f]">
+              <img id="morph-cinema-img" src="" alt="" class="absolute inset-0 h-full w-full object-cover opacity-80" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/60"></div>
+
+              <div class="relative z-10 flex items-center justify-between px-4 py-3">
+                <div class="inline-flex items-center gap-1.5">
+                  <span class="hovie-logo-frame hovie-logo-morph" data-hovie-logo-slot></span>
+                  <span class="hovie-wordmark-compact">HOVIE</span>
+                </div>
+                <span class="rounded-full bg-[#E50914]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">4K HDR</span>
+              </div>
+
+              <div class="relative z-10 px-4 pb-4">
+                <p id="morph-cinema-title" class="mb-2 text-sm font-bold text-[#F5F5F7] sm:text-base">Featured Cinema</p>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/20">
+                  <div id="morph-scrub-bar" class="h-full rounded-full bg-[#E50914]" style="width: 24%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="morph-phone-view" class="pointer-events-none absolute inset-0 flex flex-col justify-between bg-[#050508] opacity-0">
+              <div class="flex items-center justify-between border-b border-white/10 px-3.5 py-2.5">
+                <div class="inline-flex items-center gap-1.5">
+                  <span class="hovie-logo-frame hovie-logo-morph" data-hovie-logo-slot></span>
+                  <span class="hovie-wordmark-compact">HOVIE</span>
+                </div>
+                <span class="h-2 w-2 rounded-full bg-[#E50914] shadow-[0_0_8px_#E50914]"></span>
+              </div>
+
+              <div class="grid flex-1 grid-cols-2 gap-2 overflow-hidden p-2.5">
+                <div class="overflow-hidden rounded-lg border border-white/10 bg-[#111114]">
+                  <img id="phone-mini-1" src="" alt="" class="h-full w-full object-cover" />
+                </div>
+                <div class="overflow-hidden rounded-lg border border-white/10 bg-[#111114]">
+                  <img id="phone-mini-2" src="" alt="" class="h-full w-full object-cover" />
+                </div>
+                <div class="overflow-hidden rounded-lg border border-white/10 bg-[#111114]">
+                  <img id="phone-mini-3" src="" alt="" class="h-full w-full object-cover" />
+                </div>
+                <div class="overflow-hidden rounded-lg border border-white/10 bg-[#111114]">
+                  <img id="phone-mini-4" src="" alt="" class="h-full w-full object-cover" />
+                </div>
+              </div>
+
+              <div class="border-t border-white/10 bg-black/90 px-3 py-2.5">
+                <div class="mb-2 h-1 w-full overflow-hidden rounded-full bg-white/15">
+                  <div class="h-full w-3/4 rounded-full bg-[#E50914]"></div>
+                </div>
+                <button
+                  type="button"
+                  data-open-download
+                  class="w-full rounded-lg bg-[#E50914] py-2 text-xs font-bold text-white transition hover:bg-[#f40612]"
+                >
+                  Download APK
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Right Floating Pills -->
+          <div class="hidden w-52 flex-col items-start gap-5 pl-4 lg:flex">
+            <span id="desk-pill-4" class="morph-pill rounded-full px-4 py-2 text-xs font-semibold text-[#F5F5F7] opacity-0">No ads</span>
+            <span id="desk-pill-5" class="morph-pill rounded-full px-4 py-2 text-xs font-semibold text-[#F5F5F7] opacity-0">No need subscription</span>
+          </div>
+
+          <!-- Mobile/Tablet Bottom Feature Pills -->
+          <div class="flex flex-wrap items-center justify-center gap-2 lg:hidden">
+            <span class="morph-pill rounded-full px-3 py-1 text-[11px] font-semibold text-[#F5F5F7]">No ads</span>
+            <span class="morph-pill rounded-full px-3 py-1 text-[11px] font-semibold text-[#F5F5F7]">No need subscription</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Single-Row Footer -->
+    <footer id="site-footer" class="relative z-10 border-t border-white/10 bg-black/90">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
+        <div class="inline-flex items-center gap-2.5">
+          <span class="hovie-logo-frame hovie-logo-footer" data-hovie-logo-slot></span>
+          <span class="text-xs font-medium text-[#A1A1AA] sm:text-sm">&copy; 2026 HOVIE</span>
+        </div>
+
+        <a href="#privacy" id="privacy-link" class="footer-privacy-link text-xs font-medium text-[#A1A1AA] sm:text-sm">
+          Privacy Policy
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DEDICATED FULL-PAGE PRIVACY POLICY VIEW (#privacy) -->
+  <div id="privacy-page" hidden>
+    <div class="privacy-glow" aria-hidden="true"></div>
+
+    <header class="sticky top-0 z-50 h-16 border-b border-white/10 bg-black/80 backdrop-blur-lg">
+      <div class="mx-auto flex h-full max-w-5xl items-center justify-between px-4 sm:px-6">
+        <button
+          type="button"
+          data-privacy-back
+          class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-[#F5F5F7] transition hover:border-white/30 hover:bg-white/10 sm:text-sm"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Back</span>
+        </button>
+
+        <div class="inline-flex items-center gap-2">
+          <span class="hovie-logo-frame hovie-logo-privacy" data-hovie-logo-slot></span>
+          <span class="hovie-wordmark-nav" style="font-size:1rem;">HOVIE</span>
+        </div>
+
+        <div class="w-[72px]" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#E50914]">Legal &amp; Trust</p>
+        <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-[#F5F5F7] sm:text-4xl">Privacy Policy</h1>
+        <p class="mt-2 text-sm text-[#A1A1AA]">Effective December 2026</p>
+      </div>
+
+      <div class="space-y-4">
+        <article class="rounded-2xl border border-white/10 bg-[#0a0a0f] p-5 sm:p-6">
+          <div class="mb-2 flex items-center gap-3">
+            <span class="text-xs font-bold tracking-wider text-[#E50914]">01</span>
+            <h2 class="text-base font-bold text-[#F5F5F7] sm:text-lg">Introduction &amp; Commitment</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-[#A1A1AA]">HOVIE is built around simplicity, privacy, and distraction-free entertainment. We respect your personal space and minimize data handling across our website and Android application.</p>
+        </article>
+
+        <article class="rounded-2xl border border-white/10 bg-[#0a0a0f] p-5 sm:p-6">
+          <div class="mb-2 flex items-center gap-3">
+            <span class="text-xs font-bold tracking-wider text-[#E50914]">02</span>
+            <h2 class="text-base font-bold text-[#F5F5F7] sm:text-lg">No Account or Subscription Data</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-[#A1A1AA]">No account registration, email address, phone number, billing details, or paid subscription is required to browse or use HOVIE.</p>
+        </article>
+
+        <article class="rounded-2xl border border-white/10 bg-[#0a0a0f] p-5 sm:p-6">
+          <div class="mb-2 flex items-center gap-3">
+            <span class="text-xs font-bold tracking-wider text-[#E50914]">03</span>
+            <h2 class="text-base font-bold text-[#F5F5F7] sm:text-lg">Local Storage &amp; Preferences</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-[#A1A1AA]">Any preferences you choose inside HOVIE remain locally on your device so playback feels fast and personalized without tracking you across the web.</p>
+        </article>
+
+        <article class="rounded-2xl border border-white/10 bg-[#0a0a0f] p-5 sm:p-6">
+          <div class="mb-2 flex items-center gap-3">
+            <span class="text-xs font-bold tracking-wider text-[#E50914]">04</span>
+            <h2 class="text-base font-bold text-[#F5F5F7] sm:text-lg">Third-Party Media Streams &amp; Artwork</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-[#A1A1AA]">Poster artwork and selected catalog metadata may be retrieved from external public media services solely to display up-to-date titles and visuals inside the interface.</p>
+        </article>
+
+        <article class="rounded-2xl border border-white/10 bg-[#0a0a0f] p-5 sm:p-6">
+          <div class="mb-2 flex items-center gap-3">
+            <span class="text-xs font-bold tracking-wider text-[#E50914]">05</span>
+            <h2 class="text-base font-bold text-[#F5F5F7] sm:text-lg">Device Permissions</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-[#A1A1AA]">On Android, HOVIE only requests permissions essential for internet streaming and optional local storage when you choose to save titles offline.</p>
+        </article>
+
+        <article class="rounded-2xl border border-white/10 bg-[#0a0a0f] p-5 sm:p-6">
+          <div class="mb-2 flex items-center gap-3">
+            <span class="text-xs font-bold tracking-wider text-[#E50914]">06</span>
+            <h2 class="text-base font-bold text-[#F5F5F7] sm:text-lg">Security</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-[#A1A1AA]">Always download the official package (<span class="font-medium text-[#F5F5F7]">HOVIE-v3.0-Official.apk</span>) directly from this page to ensure an unmodified, safe installation experience.</p>
+        </article>
+
+        <article class="rounded-2xl border border-white/10 bg-[#0a0a0f] p-5 sm:p-6">
+          <div class="mb-2 flex items-center gap-3">
+            <span class="text-xs font-bold tracking-wider text-[#E50914]">07</span>
+            <h2 class="text-base font-bold text-[#F5F5F7] sm:text-lg">Children's Privacy</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-[#A1A1AA]">HOVIE does not knowingly collect personal information from children or any user under any age group, as no registration or profile submission is requested.</p>
+        </article>
+
+        <article class="rounded-2xl border border-white/10 bg-[#0a0a0f] p-5 sm:p-6">
+          <div class="mb-2 flex items-center gap-3">
+            <span class="text-xs font-bold tracking-wider text-[#E50914]">08</span>
+            <h2 class="text-base font-bold text-[#F5F5F7] sm:text-lg">Policy Updates</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-[#A1A1AA]">We may update this Privacy Policy periodically as HOVIE evolves. Any updates will appear directly on this page with the revised effective date.</p>
+        </article>
+
+        <article class="rounded-2xl border border-white/10 bg-[#0a0a0f] p-5 sm:p-6">
+          <div class="mb-2 flex items-center gap-3">
+            <span class="text-xs font-bold tracking-wider text-[#E50914]">09</span>
+            <h2 class="text-base font-bold text-[#F5F5F7] sm:text-lg">Contact</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-[#A1A1AA]">If you have questions about this Privacy Policy or how HOVIE handles data, reach out through our official support channel inside the application.</p>
+        </article>
+      </div>
+
+      <div class="mt-10 flex justify-center">
+        <button
+          type="button"
+          data-privacy-back
+          class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0a0a0f] px-6 py-3 text-sm font-semibold text-[#F5F5F7] transition hover:border-[#E50914]/60 hover:bg-[#111114]"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to HOVIE</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Title Detail Modal -->
+  <div
+    id="detail-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detail-title"
+    class="smooth-modal fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+  >
+    <div class="modal-panel relative w-full max-w-lg overflow-hidden rounded-2xl border border-white/15 bg-[#111114] shadow-2xl">
+      <button
+        type="button"
+        id="detail-close-btn"
+        aria-label="Close"
+        class="absolute right-3 top-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-white transition hover:bg-[#E50914]"
+      >
+        &times;
+      </button>
+
+      <div class="relative aspect-video w-full overflow-hidden bg-black">
+        <img id="detail-artwork" src="" alt="" class="h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#111114] via-black/25 to-transparent"></div>
+      </div>
+
+      <div class="p-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full border border-white/10 bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#F5F5F7]">No need subscription</span>
+          <span class="rounded-full border border-white/10 bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#F5F5F7]">No ads</span>
+        </div>
+        <h3 id="detail-title" class="mt-3 text-xl font-extrabold text-[#F5F5F7] sm:text-2xl"></h3>
+        <p id="detail-desc" class="mt-2 text-sm leading-relaxed text-[#A1A1AA]"></p>
+
+        <button
+          type="button"
+          data-open-download
+          class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#E50914] py-3 text-sm font-bold text-white shadow-[0_0_24px_rgba(229,9,20,0.4)] transition hover:bg-[#f40612]"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+          <span>Download APK</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download APK Modal -->
+  <div
+    id="download-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="download-modal-title"
+    class="smooth-modal fixed inset-0 z-[105] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+  >
+    <div class="modal-panel relative w-full max-w-sm overflow-hidden rounded-2xl border border-white/15 bg-[#111114] p-6 shadow-2xl">
+      <button
+        type="button"
+        id="download-close-btn"
+        aria-label="Close"
+        class="absolute right-3 top-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#E50914]"
+      >
+        &times;
+      </button>
+
+      <div class="flex flex-col items-center text-center">
+        <div class="relative mb-3 flex items-center justify-center">
+          <div class="logo-radial-glow"></div>
+          <span class="hovie-logo-frame hovie-logo-modal" data-hovie-logo-slot></span>
+        </div>
+
+        <h3 id="download-modal-title" class="hovie-wordmark-display text-2xl text-[#F5F5F7]">HOVIE</h3>
+        <div class="mt-2.5 inline-flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-[#A1A1AA]">
+          <span class="rounded-full border border-white/10 bg-black/60 px-2.5 py-0.5 text-[#F5F5F7]">No need subscription</span>
+          <span class="h-1 w-1 rounded-full bg-[#E50914]"></span>
+          <span class="rounded-full border border-white/10 bg-black/60 px-2.5 py-0.5 text-[#F5F5F7]">No ads</span>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <div class="mb-2 flex items-center justify-between text-xs">
+          <span id="dl-status-text" class="font-medium text-[#F5F5F7]">Ready to download</span>
+          <span id="dl-percent-text" class="font-bold text-[#E50914]">0%</span>
+        </div>
+        <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
+          <div id="dl-progress-bar" class="h-full rounded-full bg-[#E50914] transition-all duration-150" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-2.5 rounded-xl border border-white/10 bg-black/60 p-3.5 text-left text-xs text-[#A1A1AA]">
+        <div class="flex items-start gap-2.5">
+          <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E50914]/20 text-[10px] font-bold text-[#E50914]">1</span>
+          <p>Allow <span class="font-semibold text-[#F5F5F7]">Unknown Sources</span> in Android settings.</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E50914]/20 text-[10px] font-bold text-[#E50914]">2</span>
+          <p>Open <span class="font-semibold text-[#F5F5F7]">HOVIE-v3.0-Official.apk</span> to install.</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E50914]/20 text-[10px] font-bold text-[#E50914]">3</span>
+          <p>Enjoy <span class="font-semibold text-[#F5F5F7]">HOVIE</span> with no subscription and no ads.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Toast Notification -->
+  <div id="toast" role="status" aria-live="polite">
+    <div class="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#111114]/95 px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] shadow-2xl backdrop-blur-md">
+      <span class="h-2 w-2 rounded-full bg-[#E50914] shadow-[0_0_8px_#E50914]"></span>
+      <span id="toast-text">Downloading HOVIE-v3.0-Official.apk</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Optional hosted transparent PNG logo URL (automatically falls back to #hovie-logo-mark) */
+      const CUSTOM_LOGO_URL = '';
+
+      function renderHovieLogo(slot) {
+        if (!slot) return;
+        if (CUSTOM_LOGO_URL && CUSTOM_LOGO_URL.trim().length > 0) {
+          const img = document.createElement('img');
+          img.className = 'hovie-logo-img';
+          img.src = CUSTOM_LOGO_URL.trim();
+          img.alt = 'HOVIE';
+          img.decoding = 'async';
+          img.onerror = function () {
+            slot.innerHTML =
+              '<svg class="hovie-logo-svg" viewBox="0 0 1000 1000" aria-hidden="true">' +
+              '<use href="#hovie-logo-mark"></use>' +
+              '</svg>';
+          };
+          slot.innerHTML = '';
+          slot.appendChild(img);
+        } else {
+          slot.innerHTML =
+            '<svg class="hovie-logo-svg" viewBox="0 0 1000 1000" aria-hidden="true">' +
+            '<use href="#hovie-logo-mark"></use>' +
+            '</svg>';
+        }
+      }
+
+      document.querySelectorAll('[data-hovie-logo-slot]').forEach(renderHovieLogo);
+
+      function escapeAttr(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function makeSvgPoster(title, paletteA, paletteB, accent) {
+        const safeTitle = String(title || 'HOVIE')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        const words = safeTitle.split(/\s+/);
+        let line1 = safeTitle;
+        let line2 = '';
+        if (words.length > 2 && safeTitle.length > 14) {
+          const mid = Math.ceil(words.length / 2);
+          line1 = words.slice(0, mid).join(' ');
+          line2 = words.slice(mid).join(' ');
+        }
+        const svg =
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">` +
+          `<defs>` +
+          `<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">` +
+          `<stop offset="0%" stop-color="${paletteA}"/>` +
+          `<stop offset="55%" stop-color="${paletteB}"/>` +
+          `<stop offset="100%" stop-color="#050507"/>` +
+          `</linearGradient>` +
+          `<radialGradient id="glow" cx="50%" cy="32%" r="55%">` +
+          `<stop offset="0%" stop-color="${accent}" stop-opacity="0.55"/>` +
+          `<stop offset="100%" stop-color="${accent}" stop-opacity="0"/>` +
+          `</radialGradient>` +
+          `</defs>` +
+          `<rect width="400" height="600" fill="url(#bg)"/>` +
+          `<rect width="400" height="600" fill="url(#glow)"/>` +
+          `<circle cx="320" cy="110" r="140" fill="${accent}" opacity="0.12"/>` +
+          `<path d="M0 420 Q200 340 400 410 L400 600 L0 600 Z" fill="#000000" opacity="0.65"/>` +
+          `<text x="24" y="48" fill="#ffffff" fill-opacity="0.72" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="2.5">HOVIE</text>` +
+          `<text x="24" y="${line2 ? '492' : '520'}" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="800">${line1}</text>` +
+          (line2 ? `<text x="24" y="528" fill="#e4e4e7" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700">${line2}</text>` : '') +
+          `<rect x="24" y="548" width="52" height="4" rx="2" fill="#E50914"/>` +
+          `</svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      /* ============================================================
+         EXACT 10 OFFICIAL OTT SQUIRCLE ICONS (AUTO RIGHT-SWIPE)
+      ============================================================ */
+      const OFFICIAL_OTT_PLATFORMS = [
+        {
+          name: 'Netflix',
+          svg:
+            '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs>' +
+                '<linearGradient id="nf-rib" x1="0" y1="0" x2="1" y2="1">' +
+                  '<stop offset="0%" stop-color="#FF1E26"/>' +
+                  '<stop offset="55%" stop-color="#E50914"/>' +
+                  '<stop offset="100%" stop-color="#C80711"/>' +
+                '</linearGradient>' +
+                '<linearGradient id="nf-sh" x1="0" y1="0" x2="1" y2="0">' +
+                  '<stop offset="0%" stop-color="#000" stop-opacity="0.48"/>' +
+                  '<stop offset="100%" stop-color="#000" stop-opacity="0"/>' +
+                '</linearGradient>' +
+              '</defs>' +
+              '<rect width="100" height="100" fill="#000000"/>' +
+              '<rect x="30" y="16" width="13.5" height="68" fill="#B20710"/>' +
+              '<rect x="56.5" y="16" width="13.5" height="68" fill="#B20710"/>' +
+              '<polygon points="30,16 43.5,16 70,84 56.5,84" fill="url(#nf-rib)"/>' +
+              '<polygon points="43.5,16 49,30 43.5,38" fill="url(#nf-sh)"/>' +
+              '<polygon points="56.5,84 51,70 56.5,62" fill="url(#nf-sh)"/>' +
+            '</svg>'
+        },
+        {
+          name: 'HBO Max',
+          svg:
+            '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs>' +
+                '<radialGradient id="hbo-glow" cx="50%" cy="45%" r="65%">' +
+                  '<stop offset="0%" stop-color="#2b0c4f"/>' +
+                  '<stop offset="100%" stop-color="#050209"/>' +
+                '</radialGradient>' +
+              '</defs>' +
+              '<rect width="100" height="100" fill="url(#hbo-glow)"/>' +
+              '<text x="50" y="48" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial Black,sans-serif" font-size="25" font-weight="900" letter-spacing="0.4">HBO</text>' +
+              '<circle cx="66.5" cy="39" r="3.4" fill="#130524"/>' +
+              '<text x="50" y="70" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="22" font-weight="600" letter-spacing="-0.4">max</text>' +
+            '</svg>'
+        },
+        {
+          name: 'Disney+',
+          svg:
+            '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs>' +
+                '<radialGradient id="dp-bg" cx="50%" cy="40%" r="75%">' +
+                  '<stop offset="0%" stop-color="#0c3a59"/>' +
+                  '<stop offset="100%" stop-color="#051326"/>' +
+                '</radialGradient>' +
+                '<linearGradient id="dp-arc" x1="0" y1="0" x2="1" y2="0">' +
+                  '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>' +
+                  '<stop offset="55%" stop-color="#9BE7FF" stop-opacity="0.9"/>' +
+                  '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>' +
+                '</linearGradient>' +
+              '</defs>' +
+              '<rect width="100" height="100" fill="url(#dp-bg)"/>' +
+              '<path d="M 16 44 C 31 20, 62 18, 76 41" fill="none" stroke="url(#dp-arc)" stroke-width="2.4" stroke-linecap="round"/>' +
+              '<circle cx="76" cy="41" r="2.2" fill="#FFFFFF"/>' +
+              '<text x="45" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Georgia,Times New Roman,serif" font-style="italic" font-size="22" font-weight="700" letter-spacing="-0.5">Disney</text>' +
+              '<path d="M 80 48 V 60 M 74 54 H 86" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>' +
+            '</svg>'
+        },
+        {
+          name: 'Prime Video',
+          svg:
+            '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+              '<rect width="100" height="100" fill="#FFFFFF"/>' +
+              '<text x="50" y="38" text-anchor="middle" fill="#00A8E1" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="24" font-weight="800" letter-spacing="-0.8">prime</text>' +
+              '<text x="50" y="61" text-anchor="middle" fill="#00A8E1" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="24" font-weight="800" letter-spacing="-0.8">video</text>' +
+              '<path d="M 21 71 Q 50 86 78 70" fill="none" stroke="#00A8E1" stroke-width="4" stroke-linecap="round"/>' +
+              '<path d="M 72 67 L 80 69.5 L 75.5 76.5" fill="none" stroke="#00A8E1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</svg>'
+        },
+        {
+          name: 'Apple TV+',
+          svg:
+            '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+              '<rect width="100" height="100" fill="#000000"/>' +
+              '<g transform="translate(13,34) scale(0.95)">' +
+                '<path fill="#FFFFFF" d="M 16.6 10.2 C 16.6 7.5 18.8 6 18.9 5.9 C 17.6 4.1 15.7 3.8 15 3.8 C 13.4 3.6 11.8 4.8 11 4.8 C 10.2 4.8 8.9 3.8 7.5 3.8 C 5.7 3.8 4 4.9 3.1 6.5 C 1.2 9.8 2.6 14.7 4.4 17.4 C 5.3 18.7 6.4 20.1 7.8 20.1 C 9.2 20 9.7 19.2 11.4 19.2 C 13.1 19.2 13.5 20.1 15 20 C 16.5 20 17.4 18.7 18.3 17.4 C 19.3 15.9 19.7 14.4 19.8 14.3 C 19.7 14.3 16.6 13.1 16.6 10.2 Z"/>' +
+                '<path fill="#FFFFFF" d="M 13.9 2.1 C 14.6 1.2 15.1 0 15 -1.2 C 13.9 -1.1 12.6 -0.5 11.8 0.4 C 11.2 1.2 10.6 2.4 10.7 3.6 C 11.9 3.7 13.2 3 13.9 2.1 Z"/>' +
+              '</g>' +
+              '<text x="36" y="59" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="-0.8">tv+</text>' +
+            '</svg>'
+        },
+        {
+          name: 'Paramount+',
+          svg:
+            '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs>' +
+                '<linearGradient id="pm-bg" x1="0" y1="0" x2="0" y2="1">' +
+                  '<stop offset="0%" stop-color="#0064FF"/>' +
+                  '<stop offset="100%" stop-color="#0046C7"/>' +
+                '</linearGradient>' +
+              '</defs>' +
+              '<rect width="100" height="100" fill="url(#pm-bg)"/>' +
+              '<g fill="#FFFFFF">' +
+                '<circle cx="50" cy="18" r="1.7"/><circle cx="38" cy="21" r="1.6"/><circle cx="62" cy="21" r="1.6"/>' +
+                '<circle cx="29" cy="28" r="1.6"/><circle cx="71" cy="28" r="1.6"/><circle cx="24" cy="39" r="1.5"/>' +
+                '<circle cx="76" cy="39" r="1.5"/><circle cx="25" cy="50" r="1.5"/><circle cx="75" cy="50" r="1.5"/>' +
+                '<circle cx="31" cy="58" r="1.4"/><circle cx="69" cy="58" r="1.4"/>' +
+              '</g>' +
+              '<path fill="#FFFFFF" d="M 31 54 L 44 37 L 48 42 L 50 25 L 55 41 L 59 38 L 69 54 Z"/>' +
+              '<path fill="#0046C7" opacity="0.22" d="M 50 25 L 55 41 L 59 38 L 69 54 L 52 54 Z"/>' +
+              '<text x="50" y="75" text-anchor="middle" fill="#FFFFFF" font-family="Georgia,Times New Roman,serif" font-style="italic" font-size="14.5" font-weight="700" letter-spacing="-0.2">Paramount+</text>' +
+            '</svg>'
+        },
+        {
+          name: 'Peacock',
+          svg:
+            '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+              '<rect width="100" height="100" fill="#17171B"/>' +
+              '<text x="45" y="55" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="15.5" font-weight="700" letter-spacing="-0.3">peacock</text>' +
+              '<g transform="translate(83,0)">' +
+                '<circle cx="0" cy="31" r="2.7" fill="#FCCC12"/>' +
+                '<circle cx="0" cy="38.5" r="2.7" fill="#F26722"/>' +
+                '<circle cx="0" cy="46" r="2.7" fill="#EF1C24"/>' +
+                '<circle cx="0" cy="53.5" r="2.7" fill="#7B4FA2"/>' +
+                '<circle cx="0" cy="61" r="2.7" fill="#0093D5"/>' +
+                '<circle cx="0" cy="68.5" r="2.7" fill="#27B34D"/>' +
+              '</g>' +
+            '</svg>'
+        },
+        {
+          name: 'Hulu',
+          svg:
+            '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs>' +
+                '<linearGradient id="hl-bg" x1="0" y1="0" x2="1" y2="1">' +
+                  '<stop offset="0%" stop-color="#1CE783"/>' +
+                  '<stop offset="100%" stop-color="#13B86A"/>' +
+                '</linearGradient>' +
+              '</defs>' +
+              '<rect width="100" height="100" fill="url(#hl-bg)"/>' +
+              '<text x="50" y="60" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="31" font-weight="900" letter-spacing="-1.2">hulu</text>' +
+            '</svg>'
+        },
+        {
+          name: 'Netflix Kids',
+          svg:
+            '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs>' +
+                '<path id="nk-arch" d="M 14 48 Q 50 38 86 48"/>' +
+              '</defs>' +
+              '<rect width="100" height="100" fill="#FFFFFF"/>' +
+              '<text fill="#E50914" font-family="Inter,Arial Black,sans-serif" font-size="16" font-weight="900" letter-spacing="0.8">' +
+                '<textPath href="#nk-arch" startOffset="50%" text-anchor="middle">NETFLIX</textPath>' +
+              '</text>' +
+              '<text x="50" y="72" text-anchor="middle" fill="#1F1F1F" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="22" font-weight="900" letter-spacing="-0.2">K<tspan font-size="19" dx="-0.5">i</tspan>DS</text>' +
+            '</svg>'
+        },
+        {
+          name: 'SonyLIV',
+          svg:
+            '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs>' +
+                '<linearGradient id="sl-r1" x1="0" y1="0" x2="1" y2="1">' +
+                  '<stop offset="0%" stop-color="#153BFF"/>' +
+                  '<stop offset="100%" stop-color="#0B1B7A"/>' +
+                '</linearGradient>' +
+                '<linearGradient id="sl-r2" x1="0" y1="0" x2="1" y2="1">' +
+                  '<stop offset="0%" stop-color="#E11D84"/>' +
+                  '<stop offset="100%" stop-color="#FF7A18"/>' +
+                '</linearGradient>' +
+                '<linearGradient id="sl-v" x1="0" y1="0" x2="1" y2="1">' +
+                  '<stop offset="0%" stop-color="#FFD60A"/>' +
+                  '<stop offset="100%" stop-color="#FF6B00"/>' +
+                '</linearGradient>' +
+              '</defs>' +
+              '<rect width="100" height="100" fill="#080A18"/>' +
+              '<path d="M 0 46 Q 48 28 100 62 L 100 100 L 0 100 Z" fill="url(#sl-r1)"/>' +
+              '<path d="M 0 68 Q 44 44 100 78 L 100 100 L 0 100 Z" fill="url(#sl-r2)" opacity="0.92"/>' +
+              '<path d="M 28 100 Q 65 72 100 84 L 100 100 Z" fill="#FF7A18" opacity="0.72"/>' +
+              '<text x="50" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Georgia,Times New Roman,serif" font-size="20" font-weight="700" letter-spacing="2.4">SONY</text>' +
+              '<rect x="33" y="54" width="6" height="27" rx="3" fill="#FFFFFF"/>' +
+              '<rect x="44" y="61" width="6" height="20" rx="3" fill="#FFFFFF"/>' +
+              '<path d="M 55 61 L 63 79 L 73 57" fill="none" stroke="url(#sl-v)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</svg>'
+        }
+      ];
+
+      function buildOttTileHtml(p, isClone) {
+        return `
+          <button
+            type="button"
+            class="ott-tile"
+            ${isClone ? 'tabindex="-1" aria-hidden="true"' : `aria-label="${escapeAttr(p.name)}" title="${escapeAttr(p.name)}"`}
+          >
+            <span class="ott-svg-wrap">
+              ${p.svg}
+              <span class="ott-sheen" aria-hidden="true"></span>
+            </span>
+            <span class="ott-tooltip">${escapeAttr(p.name)}</span>
+          </button>
+        `;
+      }
+
+      function renderOttMarquee() {
+        const track = document.getElementById('ott-marquee-track');
+        if (!track) return;
+        const groupA = `<div class="ott-group">${OFFICIAL_OTT_PLATFORMS.map((p) => buildOttTileHtml(p, false)).join('')}</div>`;
+        const groupB = `<div class="ott-group" aria-hidden="true">${OFFICIAL_OTT_PLATFORMS.map((p) => buildOttTileHtml(p, true)).join('')}</div>`;
+        track.innerHTML = groupA + groupB;
+      }
+
+      renderOttMarquee();
+
+      /* ============================================================
+         CATALOG & ZERO-SEAM DUAL-GROUP POSTER MARQUEES
+      ============================================================ */
+      const CATALOG = {
+        top10: [
+          { id: 't1', title: 'Crimson Protocol', overview: 'An elite courier races through neon-drenched borders to expose a covert satellite network before midnight.', pal: ['#2a060a', '#0c0c12', '#e50914'], path: '/9l1eZiJHmhr5jIlthMdJN5WYoff.jpg' },
+          { id: 't2', title: 'Dune: Horizons', overview: 'Across shifting desert storms, a reluctant heir unites rival clans to reclaim the spice trade.', pal: ['#3b1f0b', '#0f0b08', '#f59e0b'], path: '/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg' },
+          { id: 't3', title: 'Nightfall Syndicate', overview: 'A former detective infiltrates a luxury harbor club where every alliance hides a deadly debt.', pal: ['#0b132b', '#080a10', '#3b82f6'], path: '/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg' },
+          { id: 't4', title: 'Oppenheimer Files', overview: 'Behind closed desert gates, brilliant minds confront the irreversible cost of scientific ambition.', pal: ['#2c1608', '#09090b', '#ea580c'], path: '/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg' },
+          { id: 't5', title: 'Eclipse Runners', overview: 'Two estranged siblings hijack a mag-lev convoy carrying the last clean energy core on Earth.', pal: ['#1e0b36', '#09090f', '#a855f7'], path: '/kDp1vUBnMpe8ak4rjgl3cLELqjU.jpg' },
+          { id: 't6', title: 'Ghost Harbor', overview: 'Fogbound investigators uncover a decades-old signal broadcasting from an abandoned lighthouse.', pal: ['#0a2529', '#070a0d', '#14b8a6'], path: '/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg' },
+          { id: 't7', title: 'Iron Verdict', overview: 'Inside a high-security courtroom, one prosecutor risks everything to dismantle a citywide cartel.', pal: ['#2b0b12', '#0b0b0e', '#f43f5e'], path: '/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg' },
+          { id: 't8', title: 'Solaris Drift', overview: 'A deep-space rescue crew awakens to find their destination station orbiting a dying twin star.', pal: ['#091930', '#06080f', '#38bdf8'], path: '/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg' },
+          { id: 't9', title: 'Velvet Fury', overview: 'A retired stunt driver returns to the underground circuit for one final cross-country run.', pal: ['#2f1108', '#0b0807', '#fb7185'], path: '/qJ2tW6WMUDux911r6m7haRef0WH.jpg' },
+          { id: 't10', title: 'Zero Altitude', overview: 'Trapped above the clouds during a solar blackout, passengers must trust a rogue navigator.', pal: ['#141e30', '#080b12', '#60a5fa'], path: '/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg' }
+        ],
+        hindi: [
+          { id: 'h1', title: 'Angaar Express', overview: 'A fearless undercover officer boards an overnight express to stop a syndicate heist.', pal: ['#3b0b0b', '#0d0707', '#ef4444'], path: '/jXJxMcVoEuXzym3vFnjqDW4ifo6.jpg' },
+          { id: 'h2', title: 'Raat Ki Gali', overview: 'In the rain-soaked lanes of Old Delhi, a journalist follows clues tied to a vanished billionaire.', pal: ['#1b102f', '#08070d', '#8b5cf6'], path: '/rktDFPbfHfUbArZ6OOOKsXcv0Bm.jpg' },
+          { id: 'h3', title: 'Toofan Rising', overview: 'A small-town boxer climbs the national championship bracket against fierce corporate rivals.', pal: ['#2c1406', '#0a0806', '#f97316'], path: '/4m1Au3YkjqsxF8iwQy0fPYSxE0h.jpg' },
+          { id: 'h4', title: 'Dil Se Door', overview: 'Two musicians separated by ambition reunite years later at a monsoon festival in Goa.', pal: ['#0f242c', '#070c0f', '#06b6d4'], path: '/A7EByudX0eOzlkQ2FIbogzyazm2.jpg' },
+          { id: 'h5', title: 'Vikramgarh', overview: 'A royal fortress guards an ancient treaty that could reshape two neighboring kingdoms.', pal: ['#331e08', '#0c0905', '#eab308'], path: '/sv1xJUazXeYqALzczSZ3O6nkH75.jpg' },
+          { id: 'h6', title: 'Surya Strike', overview: 'A tactical air squadron launches a high-stakes mountain rescue before winter closes the pass.', pal: ['#1e1b4b', '#09090f', '#6366f1'], path: '/NNxYkU70HPurnNCSiCjYAmacwm.jpg' },
+          { id: 'h7', title: 'Kaala Bazaar', overview: 'An auctioneer discovers a forged heirloom hiding a secret map of the docks.', pal: ['#291015', '#0b0708', '#e11d48'], path: '/fiVW06jE7z9YnO4trhaMEdclSiC.jpg' },
+          { id: 'h8', title: 'Mehfil Nights', overview: 'Three childhood friends open a rooftop vinyl lounge that transforms their neighborhood.', pal: ['#2c0e28', '#0b070a', '#ec4899'], path: '/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg' }
+        ],
+        movies: [
+          { id: 'm1', title: 'Apex Chase', overview: 'Precision drivers tear through alpine tunnels during a high-stakes international summit.', pal: ['#0f1d33', '#070a10', '#0ea5e9'], path: '/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg' },
+          { id: 'm2', title: 'Silent Meridian', overview: 'A submarine captain faces an impossible choice deep beneath the Arctic shelf.', pal: ['#0a252a', '#060c0e', '#2dd4bf'], path: '/628Dep6AxEtDxjZoGP78TsOxYbK.jpg' },
+          { id: 'm3', title: 'Glass Empire', overview: 'Rival architects battle over a towering skyline project hiding buried city secrets.', pal: ['#1e1b2e', '#08080c', '#c084fc'], path: '/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg' },
+          { id: 'm4', title: 'Red Canyon', overview: 'A lone tracker navigates scorching mesas to recover a stolen expedition journal.', pal: ['#3b1708', '#0d0705', '#f59e0b'], path: '/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg' },
+          { id: 'm5', title: 'Neon Circuit', overview: 'A street hacker enters a virtual tournament where losing erases your real identity.', pal: ['#2d0a24', '#0b060a', '#f43f5e'], path: '/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg' },
+          { id: 'm6', title: 'Frostline', overview: 'Stranded rangers fortify an outpost as a record blizzard cuts off every radio channel.', pal: ['#0b2239', '#060b12', '#7dd3fc'], path: '/3bhkrj58Vtu7enYsRolD1fZdja1.jpg' },
+          { id: 'm7', title: 'Shadow Ledger', overview: 'An auditor uncovers a phantom bank account funding half the city skyline.', pal: ['#1c1917', '#09090b', '#a8a29e'], path: '/qhb1qOilapbapxWQn9jtRCMwXJF.jpg' },
+          { id: 'm8', title: 'Pulse Zero', overview: 'Medical researchers race the clock inside a sealed tower during a citywide blackout.', pal: ['#2e090c', '#0b0606', '#e50914'], path: '/5a4JdoFwll5DRtKMe7JLuGQ9yJm.jpg' }
+        ],
+        tv: [
+          { id: 's1', title: 'Signal Nine', overview: 'Every episode uncovers a new frequency recorded from stations that never officially existed.', pal: ['#111827', '#06080d', '#38bdf8'], path: '/ggFHVNu6YYI5L9pCfOacjizRGt.jpg' },
+          { id: 's2', title: 'Crown of Ash', overview: 'Dynasties rise and fall across brutal winters in a sweeping historical drama.', pal: ['#311b08', '#0c0805', '#f59e0b'], path: '/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg' },
+          { id: 's3', title: 'Metro Precinct', overview: 'Late-shift detectives balance family life and impossible cases in a sleepless metropolis.', pal: ['#1c102e', '#08070d', '#a78bfa'], path: '/49WJfeN0moxb9IPfGn8AIqMGskD.jpg' },
+          { id: 's4', title: 'Dark Orbit', overview: 'A multinational crew aboard a lunar colony confronts rising tensions and hidden agendas.', pal: ['#081d2c', '#050b10', '#22d3ee'], path: '/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg' },
+          { id: 's5', title: 'Obsidian Court', overview: 'Power brokers trade favors behind velvet curtains inside the highest tribunal.', pal: ['#290a0f', '#0a0607', '#fb7185'], path: '/rqeYMLryjcawh2JeRpCVUDXYM5b.jpg' },
+          { id: 's6', title: 'Wild Frontier', overview: 'Conservationists track elusive wildlife through uncharted mountain valleys.', pal: ['#0b2618', '#050d08', '#22c55e'], path: '/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg' },
+          { id: 's7', title: 'Codebreaker', overview: 'A quiet cryptographer is pulled into an international puzzle hidden in vintage radio shows.', pal: ['#1f1d1a', '#09090b', '#fbbf24'], path: '/z2yahl2uefxDCl0nogcRBstwruJ.jpg' },
+          { id: 's8', title: 'Afterglow', overview: 'Five neighbors navigate love, ambition, and second chances in a coastal apartment block.', pal: ['#2e0e1e', '#0c0609', '#f472b6'], path: '/1XDDXPXGiI8id7MrUxK36ke7gkX.jpg' }
+        ]
+      };
+
+      const ITEM_MAP = new Map();
+      const IMAGE_BASE = 'https://image.tmdb.org/t/p/w500';
+      const ALL_ITEMS = [...CATALOG.top10, ...CATALOG.hindi, ...CATALOG.movies, ...CATALOG.tv];
+
+      ALL_ITEMS.forEach((item) => {
+        item.svgUrl = makeSvgPoster(item.title, item.pal[0], item.pal[1], item.pal[2]);
+        item.posterUrl = item.svgUrl;
+        item.remoteUrl = item.path ? IMAGE_BASE + item.path : '';
+        ITEM_MAP.set(item.id, item);
+      });
+
+      function buildPosterCard(item, rank, isClone) {
+        const card = `
+          <div
+            class="poster-card"
+            data-open-detail="${escapeAttr(item.id)}"
+            data-slot-key="${escapeAttr(item.id)}"
+            role="button"
+            ${isClone ? 'tabindex="-1" aria-hidden="true"' : `tabindex="0" aria-label="${escapeAttr(item.title)}"`}
+          >
+            <img
+              src="${escapeAttr(item.svgUrl)}"
+              data-slot-key="${escapeAttr(item.id)}"
+              alt="${escapeAttr(item.title)}"
+              decoding="async"
+              class="poster-img pointer-events-none h-full w-full object-cover"
+            />
+            <div class="poster-drawer">
+              <p class="line-clamp-2 text-xs font-bold leading-snug text-[#F5F5F7]">${escapeAttr(item.title)}</p>
+              <button
+                type="button"
+                data-open-download
+                ${isClone ? 'tabindex="-1"' : ''}
+                class="inline-flex w-full items-center justify-center gap-1 rounded-md bg-[#E50914] py-1.5 text-[11px] font-bold text-white transition hover:bg-[#f40612]"
+              >
+                <span>&darr; APK</span>
+              </button>
+            </div>
+          </div>
+        `;
+        if (typeof rank === 'number') {
+          return `<div class="rank-item"><span class="rank-number" aria-hidden="true">${rank}</span>${card}</div>`;
+        }
+        return card;
+      }
+
+      function renderPosterRow(id, list, withRank) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const groupA = `<div class="marquee-group">${list.map((item, idx) => buildPosterCard(item, withRank ? idx + 1 : null, false)).join('')}</div>`;
+        const groupB = `<div class="marquee-group" aria-hidden="true">${list.map((item, idx) => buildPosterCard(item, withRank ? idx + 1 : null, true)).join('')}</div>`;
+        el.innerHTML = groupA + groupB;
+      }
+
+      renderPosterRow('row-top10', CATALOG.top10, true);
+      renderPosterRow('row-hindi', CATALOG.hindi, false);
+      renderPosterRow('row-movies', CATALOG.movies, false);
+      renderPosterRow('row-tv', CATALOG.tv, false);
+
+      function syncMorphArtwork() {
+        const cImg = document.getElementById('morph-cinema-img');
+        const cTitle = document.getElementById('morph-cinema-title');
+        if (cImg && CATALOG.top10[0]) {
+          cImg.src = CATALOG.top10[0].posterUrl || CATALOG.top10[0].svgUrl;
+          cImg.alt = CATALOG.top10[0].title;
+        }
+        if (cTitle && CATALOG.top10[0]) {
+          cTitle.textContent = CATALOG.top10[0].title;
+        }
+        ['phone-mini-1', 'phone-mini-2', 'phone-mini-3', 'phone-mini-4'].forEach((mid, i) => {
+          const el = document.getElementById(mid);
+          const it = CATALOG.top10[i + 1];
+          if (el && it) {
+            el.src = it.posterUrl || it.svgUrl;
+            el.alt = it.title;
+          }
+        });
+      }
+      syncMorphArtwork();
+
+      function swapSlotImageOffscreen(slotKey, url) {
+        if (!slotKey || !url) return;
+        const loader = new Image();
+        loader.decoding = 'async';
+        loader.onload = function () {
+          const apply = function () {
+            const item = ITEM_MAP.get(slotKey);
+            if (item) item.posterUrl = url;
+            document.querySelectorAll(`img[data-slot-key="${slotKey}"]`).forEach((img) => {
+              img.classList.add('is-swapping');
+              requestAnimationFrame(() => {
+                img.src = url;
+                requestAnimationFrame(() => img.classList.remove('is-swapping'));
+              });
+            });
+            syncMorphArtwork();
+          };
+          if (typeof loader.decode === 'function') {
+            loader.decode().then(apply).catch(apply);
+          } else {
+            apply();
+          }
+        };
+        loader.onerror = function () {
+          // Silent fallback to curated inline SVG
+        };
+        loader.src = url;
+      }
+
+      function upgradePostersSilently() {
+        const seen = new Set();
+        ALL_ITEMS.forEach((item) => {
+          if (item.remoteUrl && !seen.has(item.remoteUrl)) {
+            seen.add(item.remoteUrl);
+            swapSlotImageOffscreen(item.id, item.remoteUrl);
+          }
+        });
+
+        /* Silent background live catalog refresh with AbortController 4500ms timeout */
+        const keys = [
+          '15d2ea6d0dc1d476efbca3eba2b9bbfb',
+          'b401be0ea16515055d8d0bde16f80069'
+        ];
+
+        async function fetchWithTimeout(endpoint, timeoutMs) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          try {
+            const res = await fetch(endpoint, { signal: controller.signal });
+            if (!res.ok) return null;
+            return await res.json();
+          } catch (_err) {
+            return null;
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+
+        (async function () {
+          for (let i = 0; i < keys.length; i++) {
+            const data = await fetchWithTimeout(
+              `https://api.themoviedb.org/3/trending/all/day?api_key=${keys[i]}`,
+              4500
+            );
+            if (data && Array.isArray(data.results) && data.results.length >= 6) {
+              data.results.slice(0, CATALOG.top10.length).forEach((entry, idx) => {
+                const target = CATALOG.top10[idx];
+                if (!target) return;
+                if (entry.poster_path) {
+                  swapSlotImageOffscreen(target.id, IMAGE_BASE + entry.poster_path);
+                }
+              });
+              break;
+            }
+          }
+        })();
+      }
+
+      /* ============================================================
+         INTRO, REVEALS, OFF-SCREEN MARQUEE PAUSE & VISIBILITY
+      ============================================================ */
+      const topProgressBar = document.getElementById('top-progress-bar');
+
+      function triggerSoftRefresh() {
+        if (!topProgressBar) return;
+        topProgressBar.classList.remove('shimmer');
+        void topProgressBar.offsetWidth;
+        topProgressBar.classList.add('shimmer');
+        setTimeout(() => topProgressBar.classList.remove('shimmer'), 760);
+      }
+
+      function revealAllBlocks() {
+        document.querySelectorAll('.reveal-up').forEach((el) => el.classList.add('is-visible'));
+      }
+
+      function initReveals() {
+        const blocks = document.querySelectorAll('.reveal-up');
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.04 }
+          );
+          blocks.forEach((b) => io.observe(b));
+        }
+        setTimeout(revealAllBlocks, 420);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const marqueeObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+            });
+          },
+          { threshold: 0 }
+        );
+        document.querySelectorAll('.observe-marquee').forEach((sec) => marqueeObserver.observe(sec));
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        document.body.classList.toggle('tab-hidden', document.hidden);
+      });
+
+      const introOverlay = document.getElementById('intro-overlay');
+      const isDirectPrivacy = window.location.hash === '#privacy';
+      if (introOverlay) {
+        if (isDirectPrivacy) {
+          introOverlay.remove();
+          revealAllBlocks();
+        } else {
+          setTimeout(() => {
+            introOverlay.classList.add('intro-done');
+            initReveals();
+          }, 700);
+          setTimeout(() => {
+            if (introOverlay.parentNode) introOverlay.remove();
+          }, 1060);
+        }
+      } else {
+        initReveals();
+      }
+
+      /* ============================================================
+         BUG-FREE SPA PRIVACY POLICY ROUTING (#privacy)
+      ============================================================ */
+      const landingPage = document.getElementById('landing-page');
+      const privacyPage = document.getElementById('privacy-page');
+      let savedScrollY = 0;
+      let isRouting = false;
+
+      function openPrivacyPage(pushHash) {
+        if (!privacyPage || !landingPage || isRouting || !privacyPage.hidden) return;
+        isRouting = true;
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        landingPage.hidden = true;
+        privacyPage.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        requestAnimationFrame(() => {
+          privacyPage.classList.add('is-open');
+          isRouting = false;
+        });
+        if (pushHash && window.location.hash !== '#privacy') {
+          history.pushState({ view: 'privacy' }, '', '#privacy');
+        }
+      }
+
+      function closePrivacyPage(restoreHash) {
+        if (!privacyPage || !landingPage || isRouting || privacyPage.hidden) return;
+        isRouting = true;
+        privacyPage.classList.remove('is-open');
+        setTimeout(() => {
+          privacyPage.hidden = true;
+          landingPage.hidden = false;
+          if (restoreHash && window.location.hash === '#privacy') {
+            history.pushState({ view: 'home' }, '', window.location.pathname + window.location.search);
+          }
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+            isRouting = false;
+            scheduleScrollFrame();
+          });
+        }, 200);
+      }
+
+      const privacyLink = document.getElementById('privacy-link');
+      if (privacyLink) {
+        privacyLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          openPrivacyPage(true);
+        });
+      }
+
+      document.querySelectorAll('[data-privacy-back]').forEach((btn) => {
+        btn.addEventListener('click', () => closePrivacyPage(true));
+      });
+
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#privacy') {
+          openPrivacyPage(false);
+        } else {
+          closePrivacyPage(false);
+        }
+      });
+
+      if (isDirectPrivacy) {
+        openPrivacyPage(false);
+      }
+
+      /* ============================================================
+         MODALS, GUARDED SIMULATED APK DOWNLOAD & TOAST
+      ============================================================ */
+      const detailModal = document.getElementById('detail-modal');
+      const downloadModal = document.getElementById('download-modal');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      let dlInterval = null;
+      let toastTimer = null;
+      let lastFocusedEl = null;
+
+      function showToast(msg) {
+        if (!toast) return;
+        if (toastText) toastText.textContent = msg;
+        toast.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3200);
+      }
+
+      function updateBodyScrollLock() {
+        const anyOpen =
+          (detailModal && detailModal.classList.contains('is-open')) ||
+          (downloadModal && downloadModal.classList.contains('is-open'));
+        document.body.style.overflow = anyOpen ? 'hidden' : '';
+      }
+
+      function openDetailModal(id) {
+        const item = ITEM_MAP.get(String(id));
+        if (!item || !detailModal) return;
+        lastFocusedEl = document.activeElement;
+        const art = document.getElementById('detail-artwork');
+        const title = document.getElementById('detail-title');
+        const desc = document.getElementById('detail-desc');
+        if (art) {
+          art.src = item.posterUrl || item.svgUrl;
+          art.alt = item.title;
+        }
+        if (title) title.textContent = item.title;
+        if (desc) desc.textContent = item.overview;
+        detailModal.classList.add('is-open');
+        updateBodyScrollLock();
+        const closeBtn = document.getElementById('detail-close-btn');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeDetailModal() {
+        if (!detailModal || !detailModal.classList.contains('is-open')) return;
+        detailModal.classList.remove('is-open');
+        updateBodyScrollLock();
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+      }
+
+      function resetDownloadUi() {
+        if (dlInterval) {
+          clearInterval(dlInterval);
+          dlInterval = null;
+        }
+        const bar = document.getElementById('dl-progress-bar');
+        const pct = document.getElementById('dl-percent-text');
+        const txt = document.getElementById('dl-status-text');
+        if (bar) bar.style.width = '0%';
+        if (pct) pct.textContent = '0%';
+        if (txt) txt.textContent = 'Preparing HOVIE-v3.0-Official.apk';
+      }
+
+      function triggerApkBlobDownload() {
+        try {
+          const content = 'HOVIE Official Android Package (Simulated Download)';
+          const blob = new Blob([content], { type: 'application/vnd.android.package-archive' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'HOVIE-v3.0-Official.apk';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        } catch (_err) {
+          // Graceful no-op in restricted sandboxes
+        }
+        showToast('Downloading HOVIE-v3.0-Official.apk');
+      }
+
+      function openDownloadModal() {
+        if (!downloadModal) return;
+        closeDetailModal();
+        resetDownloadUi();
+        lastFocusedEl = document.activeElement;
+        downloadModal.classList.add('is-open');
+        updateBodyScrollLock();
+
+        const bar = document.getElementById('dl-progress-bar');
+        const pct = document.getElementById('dl-percent-text');
+        const txt = document.getElementById('dl-status-text');
+        let progress = 0;
+
+        dlInterval = setInterval(() => {
+          progress = Math.min(100, progress + Math.floor(Math.random() * 14 + 10));
+          if (bar) bar.style.width = `${progress}%`;
+          if (pct) pct.textContent = `${progress}%`;
+          if (txt && progress < 100) txt.textContent = 'Downloading HOVIE-v3.0-Official.apk...';
+          if (progress >= 100) {
+            clearInterval(dlInterval);
+            dlInterval = null;
+            if (txt) txt.textContent = 'Download started!';
+            triggerApkBlobDownload();
+          }
+        }, 140);
+      }
+
+      function closeDownloadModal() {
+        if (!downloadModal || !downloadModal.classList.contains('is-open')) return;
+        resetDownloadUi();
+        downloadModal.classList.remove('is-open');
+        updateBodyScrollLock();
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+      }
+
+      document.addEventListener('click', (e) => {
+        const dlBtn = e.target.closest('[data-open-download]');
+        if (dlBtn) {
+          e.stopPropagation();
+          e.preventDefault();
+          openDownloadModal();
+          return;
+        }
+        const poster = e.target.closest('[data-open-detail]');
+        if (poster) {
+          openDetailModal(poster.getAttribute('data-open-detail'));
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && document.activeElement && document.activeElement.hasAttribute('data-open-detail')) {
+          openDetailModal(document.activeElement.getAttribute('data-open-detail'));
+          return;
+        }
+        if (e.key === 'Escape') {
+          if (downloadModal && downloadModal.classList.contains('is-open')) {
+            closeDownloadModal();
+          } else if (detailModal && detailModal.classList.contains('is-open')) {
+            closeDetailModal();
+          } else if (privacyPage && !privacyPage.hidden) {
+            closePrivacyPage(true);
+          }
+        }
+      });
+
+      const detailCloseBtn = document.getElementById('detail-close-btn');
+      const downloadCloseBtn = document.getElementById('download-close-btn');
+      if (detailCloseBtn) detailCloseBtn.addEventListener('click', closeDetailModal);
+      if (downloadCloseBtn) downloadCloseBtn.addEventListener('click', closeDownloadModal);
+
+      if (detailModal) {
+        detailModal.addEventListener('click', (e) => {
+          if (e.target === detailModal) closeDetailModal();
+        });
+      }
+      if (downloadModal) {
+        downloadModal.addEventListener('click', (e) => {
+          if (e.target === downloadModal) closeDownloadModal();
+        });
+      }
+
+      const brandBtn = document.getElementById('hovie-brand-btn');
+      if (brandBtn) {
+        brandBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          triggerSoftRefresh();
+        });
+      }
+
+      window.addEventListener('pageshow', () => {
+        document.body.style.overflow = '';
+        if (detailModal) detailModal.classList.remove('is-open');
+        if (downloadModal) {
+          resetDownloadUi();
+          downloadModal.classList.remove('is-open');
+        }
+        revealAllBlocks();
+      });
+
+      /* ============================================================
+         DAMPED LERP 60FPS SCROLL PROGRESS + 250VH 3D MORPH ENGINE
+      ============================================================ */
+      const navbar = document.getElementById('navbar');
+      const showcaseSection = document.getElementById('showcase-section');
+      const morphDevice = document.getElementById('morph-device');
+      const morphCinemaView = document.getElementById('morph-cinema-view');
+      const morphPhoneView = document.getElementById('morph-phone-view');
+      const morphScrubBar = document.getElementById('morph-scrub-bar');
+      const deskLeftPills = [
+        document.getElementById('desk-pill-1'),
+        document.getElementById('desk-pill-2'),
+        document.getElementById('desk-pill-3')
+      ];
+      const deskRightPills = [
+        document.getElementById('desk-pill-4'),
+        document.getElementById('desk-pill-5')
+      ];
+
+      const clamp01 = (v) => (Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0);
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      let smoothScrollRatio = 0;
+      let smoothMorphP = 0;
+      let rafRunning = false;
+
+      function updateOnFrame() {
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const winH = window.innerHeight || 1;
+        const winW = window.innerWidth || 1;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - winH);
+
+        const targetScrollRatio = clamp01(scrollY / maxScroll);
+        smoothScrollRatio = clamp01(lerp(smoothScrollRatio, targetScrollRatio, 0.16));
+
+        if (topProgressBar && !topProgressBar.classList.contains('shimmer')) {
+          topProgressBar.style.transform = `scaleX(${smoothScrollRatio})`;
+        }
+
+        if (navbar) {
+          navbar.classList.toggle('scrolled', scrollY > 12);
+        }
+
+        let targetMorphP = smoothMorphP;
+        if (showcaseSection && morphDevice && landingPage && !landingPage.hidden) {
+          const rect = showcaseSection.getBoundingClientRect();
+          const scrollable = Math.max(1, rect.height - winH);
+          targetMorphP = clamp01(-rect.top / scrollable);
+          smoothMorphP = clamp01(lerp(smoothMorphP, targetMorphP, 0.12));
+          const p = smoothMorphP;
+
+          const isCompact = winW < 1024;
+          const startW = isCompact ? Math.min(350, winW * 0.9) : Math.min(720, winW * 0.62);
+          const startH = isCompact ? Math.min(210, winW * 0.54) : Math.min(410, winH * 0.54);
+          const endW = isCompact ? Math.min(232, winW * 0.64) : Math.min(272, winW * 0.28);
+          const endH = isCompact ? Math.min(395, winH * 0.5) : Math.min(490, winH * 0.66);
+
+          morphDevice.style.width = `${lerp(startW, endW, p)}px`;
+          morphDevice.style.height = `${lerp(startH, endH, p)}px`;
+          morphDevice.style.borderRadius = `${lerp(18, 36, p)}px`;
+
+          const tiltX = Math.sin(p * Math.PI) * 8;
+          const tiltY = Math.sin(p * Math.PI) * -5;
+          morphDevice.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+
+          if (morphScrubBar) {
+            morphScrubBar.style.width = `${Math.min(100, 18 + p * 82)}%`;
+          }
+
+          const phoneFade = clamp01((p - 0.42) / 0.28);
+          if (morphCinemaView) morphCinemaView.style.opacity = `${1 - phoneFade}`;
+          if (morphPhoneView) {
+            morphPhoneView.style.opacity = `${phoneFade}`;
+            morphPhoneView.style.pointerEvents = phoneFade > 0.65 ? 'auto' : 'none';
+          }
+
+          const pillP = clamp01((p - 0.5) / 0.32);
+          const offset = (1 - pillP) * 32;
+          deskLeftPills.forEach((el) => {
+            if (!el) return;
+            el.style.opacity = `${pillP}`;
+            el.style.transform = `translate3d(${-offset}px, 0, 0)`;
+          });
+          deskRightPills.forEach((el) => {
+            if (!el) return;
+            el.style.opacity = `${pillP}`;
+            el.style.transform = `translate3d(${offset}px, 0, 0)`;
+          });
+        }
+
+        const stillMoving =
+          Math.abs(targetScrollRatio - smoothScrollRatio) > 0.0006 ||
+          Math.abs(targetMorphP - smoothMorphP) > 0.0006;
+
+        if (stillMoving) {
+          requestAnimationFrame(updateOnFrame);
+        } else {
+          rafRunning = false;
+        }
+      }
+
+      function scheduleScrollFrame() {
+        if (!rafRunning) {
+          rafRunning = true;
+          requestAnimationFrame(updateOnFrame);
+        }
+      }
+
+      window.addEventListener('scroll', scheduleScrollFrame, { passive: true });
+      window.addEventListener('resize', scheduleScrollFrame, { passive: true });
+      scheduleScrollFrame();
+
+      setTimeout(upgradePostersSilently, 260);
+    })();
+  </script>
+</body>
+</html>

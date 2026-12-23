@@ -1,0 +1,324 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppStoreCard } from './components/AppStoreCard';
+import { DetailModal } from './components/DetailModal';
+import { DownloadModal } from './components/DownloadModal';
+import { HovieLogo, HovieLogoDefs } from './components/HovieLogo';
+import { IntroOverlay } from './components/IntroOverlay';
+import { MorphShowcase } from './components/MorphShowcase';
+import { NAV_ITEMS, Navbar } from './components/Navbar';
+import { OttMarquee } from './components/OttMarquee';
+import { PosterRow } from './components/PosterRow';
+import { PrivacyPage } from './components/PrivacyPage';
+import { Toast } from './components/Toast';
+import { CATALOG, type CatalogItem } from './data/catalog';
+import type { OttPlatform } from './data/ottPlatforms';
+
+export default function App() {
+  const [showPrivacy, setShowPrivacy] = useState(() => window.location.hash === '#privacy');
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+  const [shimmering, setShimmering] = useState(false);
+  const [selectedItem, setSelectedItem] = useState<CatalogItem | null>(null);
+  const [downloadOpen, setDownloadOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const savedScrollYRef = useRef(0);
+  const toastTimerRef = useRef<number | null>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+
+  const showToast = useCallback((message: string) => {
+    setToastMessage(message);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToastMessage(null), 3200);
+  }, []);
+
+  const triggerSoftRefresh = useCallback(() => {
+    setShimmering(false);
+    window.requestAnimationFrame(() => {
+      setShimmering(true);
+      window.setTimeout(() => setShimmering(false), 720);
+    });
+  }, []);
+
+  const openDownloadModal = useCallback(() => {
+    lastFocusedRef.current = document.activeElement as HTMLElement | null;
+    setSelectedItem(null);
+    setDownloadOpen(true);
+  }, []);
+
+  const closeDownloadModal = useCallback(() => {
+    setDownloadOpen(false);
+    lastFocusedRef.current?.focus();
+  }, []);
+
+  const openDetailModal = useCallback((item: CatalogItem) => {
+    lastFocusedRef.current = document.activeElement as HTMLElement | null;
+    setSelectedItem(item);
+  }, []);
+
+  const closeDetailModal = useCallback(() => {
+    setSelectedItem(null);
+    lastFocusedRef.current?.focus();
+  }, []);
+
+  const handleSelectPlatform = useCallback(
+    (platform: OttPlatform) => {
+      showToast(`${platform.name} — ${platform.tagline} on HOVIE`);
+    },
+    [showToast]
+  );
+
+  const openPrivacy = useCallback(() => {
+    savedScrollYRef.current = window.scrollY || window.pageYOffset || 0;
+    setShowPrivacy(true);
+    if (window.location.hash !== '#privacy') {
+      window.history.pushState({ view: 'privacy' }, '', '#privacy');
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const closePrivacy = useCallback(() => {
+    setShowPrivacy(false);
+    if (window.location.hash === '#privacy') {
+      window.history.pushState({ view: 'home' }, '', window.location.pathname + window.location.search);
+    }
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: savedScrollYRef.current, behavior: 'instant' as ScrollBehavior });
+    });
+  }, []);
+
+  // Sync browser back/forward hash navigation
+  useEffect(() => {
+    const onHashChange = () => {
+      if (window.location.hash === '#privacy') {
+        savedScrollYRef.current = window.scrollY || 0;
+        setShowPrivacy(true);
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      } else {
+        setShowPrivacy(false);
+        window.requestAnimationFrame(() => {
+          window.scrollTo({ top: savedScrollYRef.current, behavior: 'instant' as ScrollBehavior });
+        });
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // Pause marquees when browser tab is hidden
+  useEffect(() => {
+    const onVisChange = () => {
+      document.body.classList.toggle('tab-hidden', document.hidden);
+    };
+    document.addEventListener('visibilitychange', onVisChange);
+    return () => document.removeEventListener('visibilitychange', onVisChange);
+  }, []);
+
+  // Body scroll lock for modals
+  useEffect(() => {
+    document.body.style.overflow = selectedItem || downloadOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedItem, downloadOpen]);
+
+  // Global Escape key handler
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (downloadOpen) {
+        closeDownloadModal();
+      } else if (selectedItem) {
+        closeDetailModal();
+      } else if (showPrivacy) {
+        closePrivacy();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [downloadOpen, selectedItem, showPrivacy, closeDownloadModal, closeDetailModal, closePrivacy]);
+
+  // Smooth lerped scroll progress bar + scrolled navbar state
+  useEffect(() => {
+    let smoothRatio = 0;
+    let rafId = 0;
+    let running = false;
+
+    const update = () => {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const winH = window.innerHeight || 1;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - winH);
+      const targetRatio = Math.max(0, Math.min(1, scrollY / maxScroll));
+      smoothRatio += (targetRatio - smoothRatio) * 0.18;
+
+      if (progressBarRef.current && !shimmering) {
+        progressBarRef.current.style.transform = `scaleX(${smoothRatio.toFixed(4)})`;
+      }
+      setScrolled(scrollY > 12);
+
+      if (Math.abs(targetRatio - smoothRatio) > 0.001) {
+        rafId = window.requestAnimationFrame(update);
+      } else {
+        running = false;
+      }
+    };
+
+    const schedule = () => {
+      if (!running) {
+        running = true;
+        rafId = window.requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    schedule();
+
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [shimmering, showPrivacy]);
+
+  // Active section spy for navbar highlight
+  useEffect(() => {
+    if (showPrivacy || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: 0 }
+    );
+
+    NAV_ITEMS.forEach((item) => {
+      const node = document.getElementById(item.id);
+      if (node) observer.observe(node);
+    });
+
+    return () => observer.disconnect();
+  }, [showPrivacy]);
+
+  const handleBrandClick = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    triggerSoftRefresh();
+  }, [triggerSoftRefresh]);
+
+  const handleDownloadComplete = useCallback(() => {
+    showToast('Downloading HOVIE-v3.0-Official.apk');
+  }, [showToast]);
+
+  return (
+    <>
+      <HovieLogoDefs />
+      <div className="ambient-glow" aria-hidden="true" />
+      <div
+        ref={progressBarRef}
+        className={`top-progress-bar ${shimmering ? 'shimmer' : ''}`}
+        aria-hidden="true"
+      />
+      <IntroOverlay skip={showPrivacy} />
+
+      {showPrivacy ? (
+        <PrivacyPage onBack={closePrivacy} />
+      ) : (
+        <div className="relative z-10 flex min-h-screen flex-col">
+          <Navbar
+            scrolled={scrolled}
+            activeSection={activeSection}
+            onBrandClick={handleBrandClick}
+            onDownloadClick={openDownloadModal}
+          />
+
+          <AppStoreCard onDownloadClick={openDownloadModal} />
+
+          <OttMarquee onSelectPlatform={handleSelectPlatform} />
+
+          <main className="relative z-10 flex-1 space-y-6 pt-4 pb-10 sm:space-y-8 sm:pt-6">
+            <PosterRow
+              id="top10"
+              title="Top 10 Today"
+              subtitle="Most watched this week"
+              items={CATALOG.top10}
+              directionClass="marquee-left"
+              withRank
+              onOpenDetail={openDetailModal}
+              onOpenDownload={openDownloadModal}
+            />
+
+            <PosterRow
+              id="hindi"
+              title="Hindi Hits"
+              subtitle="Action, noir & drama"
+              items={CATALOG.hindi}
+              directionClass="marquee-right"
+              onOpenDetail={openDetailModal}
+              onOpenDownload={openDownloadModal}
+            />
+
+            <PosterRow
+              id="movies"
+              title="Popular Movies"
+              subtitle="4K HDR feature films"
+              items={CATALOG.movies}
+              directionClass="marquee-left-fast"
+              onOpenDetail={openDetailModal}
+              onOpenDownload={openDownloadModal}
+            />
+
+            <PosterRow
+              id="tv"
+              title="TV Shows"
+              subtitle="Complete seasons ready"
+              items={CATALOG.tv}
+              directionClass="marquee-right-fast"
+              onOpenDetail={openDetailModal}
+              onOpenDownload={openDownloadModal}
+            />
+          </main>
+
+          <MorphShowcase onDownloadClick={openDownloadModal} />
+
+          <footer className="relative z-10 border-t border-white/10 bg-black/90">
+            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-6 sm:px-6 lg:px-8">
+              <div className="inline-flex items-center gap-2.5">
+                <HovieLogo sizeClass="hovie-logo-footer" />
+                <span className="text-xs font-medium text-[#A1A1AA] sm:text-sm">&copy; 2026 HOVIE</span>
+              </div>
+
+              <a
+                href="#privacy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openPrivacy();
+                }}
+                className="footer-link text-xs font-medium text-[#A1A1AA] sm:text-sm"
+              >
+                Privacy Policy
+              </a>
+            </div>
+          </footer>
+        </div>
+      )}
+
+      <DetailModal
+        item={selectedItem}
+        onClose={closeDetailModal}
+        onDownload={openDownloadModal}
+      />
+
+      <DownloadModal
+        open={downloadOpen}
+        onClose={closeDownloadModal}
+        onDownloadComplete={handleDownloadComplete}
+      />
+
+      <Toast message={toastMessage} />
+    </>
+  );
+}

@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDownload(data) {
+      return data.keys().hasAll(['id', 'fileName', 'timestamp']) &&
+             data.keys().hasOnly(['id', 'fileName', 'timestamp', 'userAgent']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.fileName is string && data.fileName.size() <= 128 &&
+             data.timestamp is string && data.timestamp.size() <= 64 &&
+             (!data.keys().has('userAgent') || (data.userAgent is string && data.userAgent.size() <= 256));
+    }
+
+    function isValidFeedback(data) {
+      return data.keys().hasAll(['id', 'message', 'createdAt']) &&
+             data.keys().hasOnly(['id', 'message', 'email', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.message is string && data.message.size() >= 2 && data.message.size() <= 1000 &&
+             data.createdAt is string && data.createdAt.size() <= 64 &&
+             (!data.keys().has('email') || (data.email is string && data.email.size() <= 256));
+    }
+
+    match /downloads/{downloadId} {
+      allow get, list: if true;
+      allow create: if isValidId(downloadId) && isValidDownload(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /feedback/{feedbackId} {
+      allow get, list: if false;
+      allow create: if isValidId(feedbackId) && isValidFeedback(request.resource.data);
+      allow update, delete: if false;
+    }
+  }
+}
