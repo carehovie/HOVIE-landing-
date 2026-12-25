@@ -300,7 +300,7 @@ export default function App() {
 
           <MorphShowcase onDownloadClick={openDownloadModal} />
 
-          <AdBanner />
+          {!downloadOpen && <AdBanner />}
           <SocialBarAd />
           <ExtraAdScript />
 

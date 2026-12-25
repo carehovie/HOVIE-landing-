@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Download, ExternalLink, X } from 'lucide-react';
+import { Check, Download, X } from 'lucide-react';
 import { addDoc, collection } from 'firebase/firestore';
 import { db } from '../services/firebase';
 import { fetchUpdateConfig, isValidHttpUrl, type UpdateConfig } from '../services/updateConfig';
 import { HovieLogo } from './HovieLogo';
+
+const NATIVE_AD_SCRIPT_SRC = 'https://bicea.org/21/7c49f3d1db864ccc9ebda5bd611fd903';
+const NATIVE_AD_CONTAINER_ID = 'container-7c49f3d1db864ccc9ebda5bd611fd903';
+const COUNTDOWN_SECONDS = 15;
 
 interface DownloadModalProps {
   open: boolean;
@@ -23,7 +27,7 @@ function triggerDirectApkDownload(url: string, fileName: string) {
     link.click();
     link.remove();
   } catch {
-    // Graceful no-op; direct anchor link remains available below
+    // Graceful no-op; 'Download Now' fallback button remains visible
   }
 }
 
@@ -49,28 +53,55 @@ export function DownloadModal({
   onDownloadComplete,
 }: DownloadModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'missing'>('idle');
-  const [progress, setProgress] = useState(0);
+  const adWrapperRef = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'counting' | 'ready' | 'missing'>('idle');
+  const [secondsLeft, setSecondsLeft] = useState(COUNTDOWN_SECONDS);
   const [activeConfig, setActiveConfig] = useState<UpdateConfig>(updateConfig);
-  const [runId, setRunId] = useState(0);
 
   useEffect(() => {
     setActiveConfig(updateConfig);
   }, [updateConfig]);
 
+  // Inject Adsterra Native Banner inside the modal via useEffect when modal is open
+  useEffect(() => {
+    if (!open) return;
+    const wrapper = adWrapperRef.current;
+    if (!wrapper) return;
+
+    const existing = wrapper.querySelector<HTMLScriptElement>(`script[src="${NATIVE_AD_SCRIPT_SRC}"]`);
+    if (!existing) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.setAttribute('fetchpriority', 'high');
+      script.setAttribute('data-cfasync', 'false');
+      script.src = NATIVE_AD_SCRIPT_SRC;
+      wrapper.appendChild(script);
+    }
+
+    return () => {
+      const scripts = wrapper.querySelectorAll<HTMLScriptElement>(`script[src="${NATIVE_AD_SCRIPT_SRC}"]`);
+      scripts.forEach((s) => s.remove());
+      const container = document.getElementById(NATIVE_AD_CONTAINER_ID);
+      if (container) {
+        container.innerHTML = '';
+      }
+    };
+  }, [open]);
+
+  // Fetch latest /update.json and run 15-second countdown
   useEffect(() => {
     if (!open) {
       setStatus('idle');
-      setProgress(0);
+      setSecondsLeft(COUNTDOWN_SECONDS);
       return;
     }
 
     closeBtnRef.current?.focus();
     setStatus('loading');
-    setProgress(12);
+    setSecondsLeft(COUNTDOWN_SECONDS);
 
     let cancelled = false;
-    let timer: number | null = null;
+    let intervalId: number | null = null;
 
     fetchUpdateConfig().then((latest) => {
       if (cancelled) return;
@@ -79,35 +110,41 @@ export function DownloadModal({
 
       if (!latest.downloadUrl || !isValidHttpUrl(latest.downloadUrl)) {
         setStatus('missing');
-        setProgress(0);
         return;
       }
 
-      let current = 20;
-      setProgress(current);
-      timer = window.setInterval(() => {
-        current = Math.min(100, current + Math.floor(Math.random() * 18 + 16));
-        setProgress(current);
-        if (current >= 100) {
-          if (timer) window.clearInterval(timer);
+      setStatus('counting');
+      let remaining = COUNTDOWN_SECONDS;
+      setSecondsLeft(remaining);
+
+      intervalId = window.setInterval(() => {
+        remaining -= 1;
+        setSecondsLeft(Math.max(0, remaining));
+        if (remaining <= 0) {
+          if (intervalId) window.clearInterval(intervalId);
           setStatus('ready');
           triggerDirectApkDownload(latest.downloadUrl, latest.fileName);
           logDownloadEvent(latest.fileName);
           onDownloadComplete(latest.fileName);
         }
-      }, 110);
+      }, 1000);
     });
 
     return () => {
       cancelled = true;
-      if (timer) window.clearInterval(timer);
+      if (intervalId) window.clearInterval(intervalId);
     };
-  }, [open, runId, onConfigUpdate, onDownloadComplete]);
+  }, [open, onConfigUpdate, onDownloadComplete]);
 
   const fileName = activeConfig.fileName || 'Hovie.apk';
   const hasUrl = Boolean(activeConfig.downloadUrl && isValidHttpUrl(activeConfig.downloadUrl));
   const done = status === 'ready';
   const missing = status === 'missing';
+  const progress = done
+    ? 100
+    : status === 'counting'
+      ? Math.round(((COUNTDOWN_SECONDS - secondsLeft) / COUNTDOWN_SECONDS) * 100)
+      : 0;
 
   return (
     <div
@@ -121,7 +158,7 @@ export function DownloadModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-panel relative w-full max-w-sm overflow-hidden rounded-2xl border border-white/15 bg-[#111116] p-6 shadow-2xl">
+      <div className="modal-panel relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/15 bg-[#111116] p-6 shadow-2xl">
         <button
           ref={closeBtnRef}
           type="button"
@@ -151,22 +188,31 @@ export function DownloadModal({
             <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-center">
               <p className="text-xs font-semibold text-[#F5F5F7]">APK link not configured yet</p>
               <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
-                Add your direct <code className="text-[#E50914]">downloadUrl</code> inside{' '}
+                Add your direct <code className="text-[#E50914]">apk_url</code> or{' '}
+                <code className="text-[#E50914]">downloadUrl</code> inside{' '}
                 <code className="text-[#F5F5F7]">public/update.json</code> to enable instant downloads.
               </p>
             </div>
           ) : (
             <>
-              <div className="mb-2 flex items-center justify-between text-xs">
+              <div className="mb-2 flex items-center justify-between gap-2 text-xs">
                 <span className="inline-flex items-center gap-1.5 font-medium text-[#F5F5F7]">
-                  {done && <Check className="h-3.5 w-3.5 text-[#E50914]" strokeWidth={2.6} aria-hidden="true" />}
-                  <span className="truncate">{done ? 'Download started' : `Preparing ${fileName}`}</span>
+                  {done && <Check className="h-3.5 w-3.5 shrink-0 text-[#E50914]" strokeWidth={2.6} aria-hidden="true" />}
+                  <span className="truncate">
+                    {done
+                      ? `Download started (${fileName})`
+                      : status === 'loading'
+                        ? 'Checking latest update...'
+                        : `Preparing your download... ${secondsLeft}s`}
+                  </span>
                 </span>
-                <span className="font-bold text-[#E50914] tabular-nums">{progress}%</span>
+                <span className="shrink-0 font-bold text-[#E50914] tabular-nums">
+                  {done ? 'Ready' : `${secondsLeft}s`}
+                </span>
               </div>
               <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
                 <div
-                  className="h-full rounded-full bg-[#E50914] transition-all duration-150"
+                  className="h-full rounded-full bg-[#E50914] transition-all duration-500 ease-out"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -174,7 +220,46 @@ export function DownloadModal({
           )}
         </div>
 
-        <div className="mt-5 space-y-3 border-t border-white/10 pt-4 text-left text-xs text-[#A1A1AA]">
+        {/* Adsterra Native Banner inside the modal */}
+        <div
+          ref={adWrapperRef}
+          className="mt-5 flex min-h-[96px] w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black/40 p-2"
+          aria-label="Sponsored advertisement"
+        >
+          <div id={NATIVE_AD_CONTAINER_ID} className="flex w-full justify-center" />
+        </div>
+
+        {/* Download CTA: disabled during 15s countdown, enabled 'Download Now' fallback once timer reaches 0 */}
+        {!missing && (
+          <div className="mt-5">
+            {done && hasUrl ? (
+              <a
+                href={activeConfig.downloadUrl}
+                download={fileName}
+                rel="noopener noreferrer"
+                onClick={() => logDownloadEvent(fileName)}
+                className="btn-crimson h-11 w-full text-sm whitespace-nowrap"
+              >
+                <Download className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                <span>Download Now</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="inline-flex h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-6 text-sm font-semibold text-[#8E8E93] opacity-70 whitespace-nowrap"
+              >
+                <Download className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                <span>
+                  {status === 'loading' ? 'Checking update...' : `Download Now (${secondsLeft}s)`}
+                </span>
+              </button>
+            )}
+          </div>
+        )}
+
+        <div className="mt-5 space-y-2.5 border-t border-white/10 pt-4 text-left text-xs text-[#A1A1AA]">
           <div className="flex items-start gap-2.5">
             <span className="font-display text-sm leading-none text-[#E50914] tabular-nums">01</span>
             <p>
@@ -187,33 +272,7 @@ export function DownloadModal({
               Open <span className="font-semibold text-[#F5F5F7]">{fileName}</span> to install.
             </p>
           </div>
-          <div className="flex items-start gap-2.5">
-            <span className="font-display text-sm leading-none text-[#E50914] tabular-nums">03</span>
-            <p>Launch HOVIE and stream with no sign-up and no ads.</p>
-          </div>
         </div>
-
-        {done && hasUrl && (
-          <div className="mt-5 flex flex-col gap-2">
-            <a
-              href={activeConfig.downloadUrl}
-              download={fileName}
-              rel="noopener noreferrer"
-              className="btn-crimson h-10 w-full text-xs whitespace-nowrap"
-            >
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" strokeWidth={2.4} aria-hidden="true" />
-              <span>Direct download link</span>
-            </a>
-            <button
-              type="button"
-              onClick={() => setRunId((n) => n + 1)}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 text-xs font-semibold text-[#F5F5F7] transition hover:border-white/30 hover:bg-white/10 whitespace-nowrap"
-            >
-              <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={2.4} aria-hidden="true" />
-              <span>Check &amp; download again</span>
-            </button>
-          </div>
-        )}
       </div>
     </div>
   );

@@ -41,6 +41,7 @@ function extractFileName(url: string): string {
 interface RawUpdateJson {
   versionCode?: unknown;
   versionName?: unknown;
+  apk_url?: unknown;
   downloadUrl?: unknown;
   apkUrl?: unknown;
   fileName?: unknown;
@@ -55,11 +56,13 @@ export async function fetchUpdateConfig(): Promise<UpdateConfig> {
 
     const raw = (await res.json()) as RawUpdateJson;
     const candidateUrl =
-      typeof raw.downloadUrl === 'string'
-        ? raw.downloadUrl.trim()
-        : typeof raw.apkUrl === 'string'
-          ? raw.apkUrl.trim()
-          : '';
+      typeof raw.apk_url === 'string'
+        ? raw.apk_url.trim()
+        : typeof raw.downloadUrl === 'string'
+          ? raw.downloadUrl.trim()
+          : typeof raw.apkUrl === 'string'
+            ? raw.apkUrl.trim()
+            : '';
     const downloadUrl = candidateUrl && isValidHttpUrl(candidateUrl) ? candidateUrl : '';
 
     const explicitName =
