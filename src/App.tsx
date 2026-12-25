@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AdBanner, ExtraAdScript, SocialBarAd } from './components/AdBanner';
 import { AppStoreCard } from './components/AppStoreCard';
 import { DetailModal } from './components/DetailModal';
 import { DownloadModal } from './components/DownloadModal';
@@ -298,6 +299,10 @@ export default function App() {
           </main>
 
           <MorphShowcase onDownloadClick={openDownloadModal} />
+
+          <AdBanner />
+          <SocialBarAd />
+          <ExtraAdScript />
 
           <footer className="relative z-10 border-t border-white/10 bg-black/90">
             <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-6 sm:px-6 lg:px-8">
