@@ -107,7 +107,7 @@ export function PrivacyPage({ onBack }: PrivacyPageProps) {
     <div className="relative z-40 min-h-screen w-full bg-black">
       <div className="privacy-glow" aria-hidden="true" />
 
-      <header className="sticky top-0 z-50 h-16 border-b border-white/10 bg-black/80 backdrop-blur-lg">
+      <header className="sticky top-0 z-50 h-16 border-b border-white/10 bg-black/80 backdrop-blur-xl">
         <div className="mx-auto flex h-full max-w-4xl items-center justify-between px-4 sm:px-6">
           <button
             type="button"
@@ -120,7 +120,7 @@ export function PrivacyPage({ onBack }: PrivacyPageProps) {
 
           <div className="inline-flex items-center gap-2">
             <HovieLogo sizeClass="hovie-logo-privacy" />
-            <span className="font-display text-xl leading-none tracking-[0.14em] text-[#E50914]">HOVIE</span>
+            <span className="font-display text-2xl leading-none tracking-[0.14em] text-[#E50914]">HOVIE</span>
           </div>
 
           <div className="w-[74px]" aria-hidden="true" />

@@ -158,7 +158,7 @@ export function DownloadModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-panel relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/15 bg-[#111116] p-6 shadow-2xl">
+      <div className="modal-panel relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-[#0a0a0f] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.92)] sm:p-6">
         <button
           ref={closeBtnRef}
           type="button"
@@ -175,7 +175,7 @@ export function DownloadModal({
             <HovieLogo sizeClass="hovie-logo-modal" />
           </div>
 
-          <h3 id="download-modal-title" className="font-display text-3xl leading-none tracking-[0.18em] text-[#F5F5F7]">
+          <h3 id="download-modal-title" className="font-display text-3xl leading-none tracking-[0.2em] text-[#F5F5F7]">
             HOVIE
           </h3>
           <p className="mt-2 text-xs font-medium text-[#A1A1AA]">

@@ -62,7 +62,7 @@ function PosterCard({ item, rank, isClone, onOpenDetail, onOpenDownload }: Poste
       />
       <div className="poster-drawer">
         <p className="line-clamp-2 text-xs font-bold leading-snug text-[#F5F5F7]">{item.title}</p>
-        <p className="mt-0.5 text-[11px] font-medium text-[#A1A1AA]">
+        <p className="mt-0.5 text-[11px] font-medium text-[#A1A1AA] tabular-nums">
           {item.year} &middot; {item.quality}
         </p>
         <button
@@ -153,7 +153,7 @@ export function PosterRow({
       aria-label={title}
     >
       <div className="mx-auto flex max-w-7xl items-baseline justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <h2 className="text-xl font-bold tracking-[-0.02em] text-[#F5F5F7] sm:text-2xl">{title}</h2>
+        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-[#F5F5F7] sm:text-2xl">{title}</h2>
         <span className="shrink-0 text-xs font-medium text-[#8E8E93] whitespace-nowrap">{subtitle}</span>
       </div>
       <div className="marquee-viewport">

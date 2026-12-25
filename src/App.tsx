@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { LifeBuoy } from 'lucide-react';
 import { AdBanner, ExtraAdScript, SocialBarAd } from './components/AdBanner';
 import { AppStoreCard } from './components/AppStoreCard';
 import { DetailModal } from './components/DetailModal';
@@ -10,6 +11,7 @@ import { NAV_ITEMS, Navbar } from './components/Navbar';
 import { OttMarquee } from './components/OttMarquee';
 import { PosterRow } from './components/PosterRow';
 import { PrivacyPage } from './components/PrivacyPage';
+import { SupportModal } from './components/SupportModal';
 import { Toast } from './components/Toast';
 import { CATALOG, type CatalogItem } from './data/catalog';
 import type { OttPlatform } from './data/ottPlatforms';
@@ -22,6 +24,7 @@ export default function App() {
   const [shimmering, setShimmering] = useState(false);
   const [selectedItem, setSelectedItem] = useState<CatalogItem | null>(null);
   const [downloadOpen, setDownloadOpen] = useState(false);
+  const [supportOpen, setSupportOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [updateConfig, setUpdateConfig] = useState<UpdateConfig>(DEFAULT_UPDATE_CONFIG);
 
@@ -57,6 +60,7 @@ export default function App() {
   const openDownloadModal = useCallback(() => {
     lastFocusedRef.current = document.activeElement as HTMLElement | null;
     setSelectedItem(null);
+    setSupportOpen(false);
     setDownloadOpen(true);
   }, []);
 
@@ -67,11 +71,24 @@ export default function App() {
 
   const openDetailModal = useCallback((item: CatalogItem) => {
     lastFocusedRef.current = document.activeElement as HTMLElement | null;
+    setSupportOpen(false);
     setSelectedItem(item);
   }, []);
 
   const closeDetailModal = useCallback(() => {
     setSelectedItem(null);
+    lastFocusedRef.current?.focus();
+  }, []);
+
+  const openSupportModal = useCallback(() => {
+    lastFocusedRef.current = document.activeElement as HTMLElement | null;
+    setSelectedItem(null);
+    setDownloadOpen(false);
+    setSupportOpen(true);
+  }, []);
+
+  const closeSupportModal = useCallback(() => {
+    setSupportOpen(false);
     lastFocusedRef.current?.focus();
   }, []);
 
@@ -130,17 +147,19 @@ export default function App() {
 
   // Body scroll lock for modals
   useEffect(() => {
-    document.body.style.overflow = selectedItem || downloadOpen ? 'hidden' : '';
+    document.body.style.overflow = selectedItem || downloadOpen || supportOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedItem, downloadOpen]);
+  }, [selectedItem, downloadOpen, supportOpen]);
 
   // Global Escape key handler
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      if (downloadOpen) {
+      if (supportOpen) {
+        closeSupportModal();
+      } else if (downloadOpen) {
         closeDownloadModal();
       } else if (selectedItem) {
         closeDetailModal();
@@ -150,7 +169,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [downloadOpen, selectedItem, showPrivacy, closeDownloadModal, closeDetailModal, closePrivacy]);
+  }, [supportOpen, downloadOpen, selectedItem, showPrivacy, closeSupportModal, closeDownloadModal, closeDetailModal, closePrivacy]);
 
   // Smooth lerped scroll progress bar + scrolled navbar state
   useEffect(() => {
@@ -305,22 +324,31 @@ export default function App() {
           <ExtraAdScript />
 
           <footer className="relative z-10 border-t border-white/10 bg-black/90">
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-6 sm:px-6 lg:px-8">
+            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 pt-6 pb-20 sm:px-6 sm:py-6 lg:px-8">
               <div className="inline-flex items-center gap-2.5">
                 <HovieLogo sizeClass="hovie-logo-footer" />
                 <span className="text-xs font-medium text-[#A1A1AA] sm:text-sm">&copy; 2026 HOVIE</span>
               </div>
 
-              <a
-                href="#privacy"
-                onClick={(e) => {
-                  e.preventDefault();
-                  openPrivacy();
-                }}
-                className="footer-link text-xs font-medium text-[#A1A1AA] sm:text-sm"
-              >
-                Privacy Policy
-              </a>
+              <div className="flex items-center gap-5">
+                <button
+                  type="button"
+                  onClick={openSupportModal}
+                  className="footer-link cursor-pointer text-xs font-medium text-[#A1A1AA] sm:text-sm"
+                >
+                  Support
+                </button>
+                <a
+                  href="#privacy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openPrivacy();
+                  }}
+                  className="footer-link text-xs font-medium text-[#A1A1AA] sm:text-sm"
+                >
+                  Privacy Policy
+                </a>
+              </div>
             </div>
           </footer>
         </div>
@@ -339,6 +367,20 @@ export default function App() {
         onClose={closeDownloadModal}
         onDownloadComplete={handleDownloadComplete}
       />
+
+      <SupportModal open={supportOpen} onClose={closeSupportModal} onNotify={showToast} />
+
+      {!showPrivacy && !downloadOpen && !selectedItem && !supportOpen && (
+        <button
+          type="button"
+          onClick={openSupportModal}
+          aria-label="Open support request form"
+          className="support-fab inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-[#E50914]/65 bg-[#161620]/95 px-4 text-xs font-bold text-[#FFFFFF] shadow-[0_8px_28px_rgba(229,9,20,0.34),0_12px_32px_rgba(0,0,0,0.92)] backdrop-blur-md transition hover:border-[#E50914] hover:bg-[#1e1e2b] active:scale-95 whitespace-nowrap sm:text-sm"
+        >
+          <LifeBuoy className="h-4 w-4 shrink-0 text-[#E50914]" strokeWidth={2.4} aria-hidden="true" />
+          <span>Support</span>
+        </button>
+      )}
 
       <Toast message={toastMessage} />
     </>

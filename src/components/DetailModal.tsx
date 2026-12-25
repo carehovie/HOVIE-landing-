@@ -47,7 +47,7 @@ export function DetailModal({ item, onClose, onDownload }: DetailModalProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-panel relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-[#111116] shadow-2xl">
+      <div className="modal-panel relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/10 bg-[#0a0a0f] shadow-[0_24px_80px_rgba(0,0,0,0.92)]">
         <button
           ref={closeBtnRef}
           type="button"
@@ -60,16 +60,18 @@ export function DetailModal({ item, onClose, onDownload }: DetailModalProps) {
 
         {item && (
           <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr]">
-            <div className="relative aspect-[2/3] max-h-[300px] w-full overflow-hidden bg-black sm:max-h-none">
-              <img
-                src={artworkSrc}
-                alt={item.title}
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
-              />
+            <div className="relative flex items-center justify-center bg-black/70 px-5 pt-6 pb-2 sm:block sm:p-0">
+              <div className="aspect-[2/3] w-[156px] overflow-hidden rounded-xl border border-white/10 bg-black shadow-xl sm:h-full sm:w-full sm:rounded-none sm:border-0 sm:shadow-none">
+                <img
+                  src={artworkSrc}
+                  alt={item.title}
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
-            <div className="flex flex-col justify-between p-6 sm:p-7">
+            <div className="flex flex-col justify-between p-5 sm:p-7">
               <div>
                 <p className="text-xs font-semibold text-[#E50914]">{item.genre}</p>
                 <h3

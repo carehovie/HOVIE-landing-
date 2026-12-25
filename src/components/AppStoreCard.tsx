@@ -23,7 +23,7 @@ export function AppStoreCard({ updateConfig, onDownloadClick }: AppStoreCardProp
       aria-label="HOVIE App Overview"
     >
       <div className="mx-auto max-w-5xl">
-        <div className="mx-auto mb-7 max-w-3xl text-center sm:mb-9">
+        <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
           <div className="mb-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium tracking-wide text-[#A1A1AA] sm:text-sm">
             <span>Android APK</span>
             <span className="text-white/30" aria-hidden="true">
@@ -37,7 +37,7 @@ export function AppStoreCard({ updateConfig, onDownloadClick }: AppStoreCardProp
           </div>
 
           <h1
-            className="text-[clamp(2.25rem,4.8vw,3.85rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F5F5F7]"
+            className="text-[clamp(1.85rem,6.8vw,3.45rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#F5F5F7]"
             style={{ textWrap: 'balance' }}
           >
             Cinema in your pocket. <span className="text-[#E50914]">Nothing in the way.</span>
@@ -59,7 +59,7 @@ export function AppStoreCard({ updateConfig, onDownloadClick }: AppStoreCardProp
 
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-2xl font-extrabold leading-none tracking-[-0.02em] text-[#F5F5F7] sm:text-[28px]">
+                  <h2 className="text-2xl font-extrabold leading-none tracking-[-0.025em] text-[#F5F5F7] sm:text-[28px]">
                     HOVIE
                   </h2>
                   <svg className="h-5 w-5 shrink-0 text-[#E50914]" viewBox="0 0 24 24" fill="currentColor" aria-label="Official release">
@@ -94,11 +94,11 @@ export function AppStoreCard({ updateConfig, onDownloadClick }: AppStoreCardProp
             {SPECS.map((spec) => (
               <div
                 key={spec.label}
-                className="appstore-meta-item relative min-w-[112px] flex-1 px-4 py-0.5 text-center first:pl-1 last:pr-1"
+                className="appstore-meta-item relative px-2 py-1 text-center sm:min-w-[112px] sm:flex-1 sm:px-4 sm:py-0.5 sm:first:pl-1 sm:last:pr-1"
                 role="listitem"
               >
                 <span className="block text-[11px] font-medium text-[#8E8E93]">{spec.label}</span>
-                <span className="mt-1 block text-sm font-bold tracking-[-0.01em] text-[#F5F5F7] whitespace-nowrap">
+                <span className="mt-1 block text-xs font-bold tracking-[-0.01em] text-[#F5F5F7] whitespace-nowrap sm:text-sm">
                   {spec.value}
                 </span>
               </div>

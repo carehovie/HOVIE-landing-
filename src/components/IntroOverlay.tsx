@@ -35,7 +35,7 @@ export function IntroOverlay({ skip }: IntroOverlayProps) {
           <div className="logo-radial-glow" />
           <HovieLogo sizeClass="hovie-logo-intro" />
         </div>
-        <span className="font-display text-4xl tracking-[0.22em] text-[#F5F5F7] sm:text-5xl">HOVIE</span>
+        <span className="font-display text-4xl leading-none tracking-[0.22em] text-[#F5F5F7] sm:text-5xl">HOVIE</span>
       </div>
     </div>
   );
