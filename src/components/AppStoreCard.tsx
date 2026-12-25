@@ -1,7 +1,9 @@
 import { Download } from 'lucide-react';
+import type { UpdateConfig } from '../services/updateConfig';
 import { HovieLogo } from './HovieLogo';
 
 interface AppStoreCardProps {
+  updateConfig: UpdateConfig;
   onDownloadClick: () => void;
 }
 
@@ -13,7 +15,7 @@ const SPECS = [
   { label: 'Quality', value: '4K HDR' },
 ];
 
-export function AppStoreCard({ onDownloadClick }: AppStoreCardProps) {
+export function AppStoreCard({ updateConfig, onDownloadClick }: AppStoreCardProps) {
   return (
     <section
       id="top"
@@ -67,7 +69,8 @@ export function AppStoreCard({ onDownloadClick }: AppStoreCardProps) {
                 </div>
                 <p className="mt-1.5 text-sm font-medium text-[#A1A1AA]">Movies &amp; TV Shows</p>
                 <p className="mt-2 line-clamp-2 text-[13.5px] leading-snug text-[#D4D4D8] sm:text-[14.5px] lg:line-clamp-1">
-                  HOVIE-v3.0-Official.apk &middot; Direct install with offline watch support.
+                  {updateConfig.fileName}
+                  {updateConfig.versionName ? ` (${updateConfig.versionName})` : ''} &middot; {updateConfig.releaseNotes}
                 </p>
               </div>
             </div>

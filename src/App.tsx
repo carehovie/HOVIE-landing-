@@ -12,6 +12,7 @@ import { PrivacyPage } from './components/PrivacyPage';
 import { Toast } from './components/Toast';
 import { CATALOG, type CatalogItem } from './data/catalog';
 import type { OttPlatform } from './data/ottPlatforms';
+import { DEFAULT_UPDATE_CONFIG, fetchUpdateConfig, type UpdateConfig } from './services/updateConfig';
 
 export default function App() {
   const [showPrivacy, setShowPrivacy] = useState(() => window.location.hash === '#privacy');
@@ -21,6 +22,17 @@ export default function App() {
   const [selectedItem, setSelectedItem] = useState<CatalogItem | null>(null);
   const [downloadOpen, setDownloadOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [updateConfig, setUpdateConfig] = useState<UpdateConfig>(DEFAULT_UPDATE_CONFIG);
+
+  useEffect(() => {
+    let active = true;
+    fetchUpdateConfig().then((cfg) => {
+      if (active) setUpdateConfig(cfg);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const progressBarRef = useRef<HTMLDivElement>(null);
   const savedScrollYRef = useRef(0);
@@ -209,9 +221,12 @@ export default function App() {
     triggerSoftRefresh();
   }, [triggerSoftRefresh]);
 
-  const handleDownloadComplete = useCallback(() => {
-    showToast('Downloading HOVIE-v3.0-Official.apk');
-  }, [showToast]);
+  const handleDownloadComplete = useCallback(
+    (fileName: string) => {
+      showToast(`Downloading ${fileName}`);
+    },
+    [showToast]
+  );
 
   return (
     <>
@@ -235,7 +250,7 @@ export default function App() {
             onDownloadClick={openDownloadModal}
           />
 
-          <AppStoreCard onDownloadClick={openDownloadModal} />
+          <AppStoreCard updateConfig={updateConfig} onDownloadClick={openDownloadModal} />
 
           <OttMarquee onSelectPlatform={handleSelectPlatform} />
 
@@ -314,6 +329,8 @@ export default function App() {
 
       <DownloadModal
         open={downloadOpen}
+        updateConfig={updateConfig}
+        onConfigUpdate={setUpdateConfig}
         onClose={closeDownloadModal}
         onDownloadComplete={handleDownloadComplete}
       />

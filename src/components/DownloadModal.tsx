@@ -1,76 +1,113 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Download, X } from 'lucide-react';
-import { collection, addDoc } from 'firebase/firestore';
+import { Check, Download, ExternalLink, X } from 'lucide-react';
+import { addDoc, collection } from 'firebase/firestore';
 import { db } from '../services/firebase';
+import { fetchUpdateConfig, isValidHttpUrl, type UpdateConfig } from '../services/updateConfig';
 import { HovieLogo } from './HovieLogo';
 
 interface DownloadModalProps {
   open: boolean;
+  updateConfig: UpdateConfig;
+  onConfigUpdate: (config: UpdateConfig) => void;
   onClose: () => void;
-  onDownloadComplete: () => void;
+  onDownloadComplete: (fileName: string) => void;
 }
 
-function triggerSimulatedApkBlob() {
+function triggerDirectApkDownload(url: string, fileName: string) {
   try {
-    const content = 'HOVIE Official Android Package (Simulated Download)';
-    const blob = new Blob([content], { type: 'application/vnd.android.package-archive' });
-    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'HOVIE-Official.apk';
+    link.setAttribute('download', fileName);
+    link.rel = 'noopener noreferrer';
     document.body.appendChild(link);
     link.click();
     link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
   } catch {
-    // Graceful no-op in restricted sandboxes
+    // Graceful no-op; direct anchor link remains available below
   }
 }
 
-async function logDownloadEvent() {
+async function logDownloadEvent(fileName: string) {
   try {
     const id = 'dl_' + Math.random().toString(36).substring(2, 11) + '_' + Date.now();
     await addDoc(collection(db, 'downloads'), {
       id,
-      fileName: 'HOVIE-Official.apk',
+      fileName: fileName.slice(0, 128),
       timestamp: new Date().toISOString(),
-      userAgent: navigator.userAgent.substring(0, 256),
+      userAgent: navigator.userAgent.slice(0, 256),
     });
   } catch (err) {
     console.error('Failed to log download:', err);
   }
 }
 
-export function DownloadModal({ open, onClose, onDownloadComplete }: DownloadModalProps) {
+export function DownloadModal({
+  open,
+  updateConfig,
+  onConfigUpdate,
+  onClose,
+  onDownloadComplete,
+}: DownloadModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'missing'>('idle');
   const [progress, setProgress] = useState(0);
+  const [activeConfig, setActiveConfig] = useState<UpdateConfig>(updateConfig);
   const [runId, setRunId] = useState(0);
 
   useEffect(() => {
+    setActiveConfig(updateConfig);
+  }, [updateConfig]);
+
+  useEffect(() => {
     if (!open) {
+      setStatus('idle');
       setProgress(0);
       return;
     }
 
     closeBtnRef.current?.focus();
-    setProgress(0);
+    setStatus('loading');
+    setProgress(12);
 
-    let current = 0;
-    const timer = window.setInterval(() => {
-      current = Math.min(100, current + Math.floor(Math.random() * 14 + 12));
-      setProgress(current);
-      if (current >= 100) {
-        window.clearInterval(timer);
-        triggerSimulatedApkBlob();
-        logDownloadEvent();
-        onDownloadComplete();
+    let cancelled = false;
+    let timer: number | null = null;
+
+    fetchUpdateConfig().then((latest) => {
+      if (cancelled) return;
+      setActiveConfig(latest);
+      onConfigUpdate(latest);
+
+      if (!latest.downloadUrl || !isValidHttpUrl(latest.downloadUrl)) {
+        setStatus('missing');
+        setProgress(0);
+        return;
       }
-    }, 130);
 
-    return () => window.clearInterval(timer);
-  }, [open, runId, onDownloadComplete]);
+      let current = 20;
+      setProgress(current);
+      timer = window.setInterval(() => {
+        current = Math.min(100, current + Math.floor(Math.random() * 18 + 16));
+        setProgress(current);
+        if (current >= 100) {
+          if (timer) window.clearInterval(timer);
+          setStatus('ready');
+          triggerDirectApkDownload(latest.downloadUrl, latest.fileName);
+          logDownloadEvent(latest.fileName);
+          onDownloadComplete(latest.fileName);
+        }
+      }, 110);
+    });
 
-  const done = progress >= 100;
+    return () => {
+      cancelled = true;
+      if (timer) window.clearInterval(timer);
+    };
+  }, [open, runId, onConfigUpdate, onDownloadComplete]);
+
+  const fileName = activeConfig.fileName || 'Hovie.apk';
+  const hasUrl = Boolean(activeConfig.downloadUrl && isValidHttpUrl(activeConfig.downloadUrl));
+  const done = status === 'ready';
+  const missing = status === 'missing';
 
   return (
     <div
@@ -105,24 +142,36 @@ export function DownloadModal({ open, onClose, onDownloadComplete }: DownloadMod
             HOVIE
           </h3>
           <p className="mt-2 text-xs font-medium text-[#A1A1AA]">
-            No subscription &middot; No ads &middot; Android APK
+            {activeConfig.versionName ? `${activeConfig.versionName} · ` : ''}No subscription &middot; No ads
           </p>
         </div>
 
         <div className="mt-5">
-          <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#F5F5F7]">
-              {done && <Check className="h-3.5 w-3.5 text-[#E50914]" strokeWidth={2.6} aria-hidden="true" />}
-              <span>{done ? 'Download started' : 'Preparing HOVIE-Official.apk'}</span>
-            </span>
-            <span className="font-bold text-[#E50914] tabular-nums">{progress}%</span>
-          </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
-            <div
-              className="h-full rounded-full bg-[#E50914] transition-all duration-150"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
+          {missing ? (
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-center">
+              <p className="text-xs font-semibold text-[#F5F5F7]">APK link not configured yet</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
+                Add your direct <code className="text-[#E50914]">downloadUrl</code> inside{' '}
+                <code className="text-[#F5F5F7]">public/update.json</code> to enable instant downloads.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="mb-2 flex items-center justify-between text-xs">
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#F5F5F7]">
+                  {done && <Check className="h-3.5 w-3.5 text-[#E50914]" strokeWidth={2.6} aria-hidden="true" />}
+                  <span className="truncate">{done ? 'Download started' : `Preparing ${fileName}`}</span>
+                </span>
+                <span className="font-bold text-[#E50914] tabular-nums">{progress}%</span>
+              </div>
+              <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-[#E50914] transition-all duration-150"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+            </>
+          )}
         </div>
 
         <div className="mt-5 space-y-3 border-t border-white/10 pt-4 text-left text-xs text-[#A1A1AA]">
@@ -135,7 +184,7 @@ export function DownloadModal({ open, onClose, onDownloadComplete }: DownloadMod
           <div className="flex items-start gap-2.5">
             <span className="font-display text-sm leading-none text-[#E50914] tabular-nums">02</span>
             <p>
-              Open <span className="font-semibold text-[#F5F5F7]">HOVIE-Official.apk</span> to install.
+              Open <span className="font-semibold text-[#F5F5F7]">{fileName}</span> to install.
             </p>
           </div>
           <div className="flex items-start gap-2.5">
@@ -144,15 +193,26 @@ export function DownloadModal({ open, onClose, onDownloadComplete }: DownloadMod
           </div>
         </div>
 
-        {done && (
-          <button
-            type="button"
-            onClick={() => setRunId((n) => n + 1)}
-            className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 text-xs font-semibold text-[#F5F5F7] transition hover:border-white/30 hover:bg-white/10 whitespace-nowrap"
-          >
-            <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={2.4} aria-hidden="true" />
-            <span>Download again</span>
-          </button>
+        {done && hasUrl && (
+          <div className="mt-5 flex flex-col gap-2">
+            <a
+              href={activeConfig.downloadUrl}
+              download={fileName}
+              rel="noopener noreferrer"
+              className="btn-crimson h-10 w-full text-xs whitespace-nowrap"
+            >
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" strokeWidth={2.4} aria-hidden="true" />
+              <span>Direct download link</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setRunId((n) => n + 1)}
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 text-xs font-semibold text-[#F5F5F7] transition hover:border-white/30 hover:bg-white/10 whitespace-nowrap"
+            >
+              <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={2.4} aria-hidden="true" />
+              <span>Check &amp; download again</span>
+            </button>
+          </div>
         )}
       </div>
     </div>
