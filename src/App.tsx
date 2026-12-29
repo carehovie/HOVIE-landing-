@@ -38,6 +38,65 @@ export default function App() {
     };
   }, []);
 
+  // Sync canonical URL, OpenGraph/Twitter tags, title, and JSON-LD dynamically
+  useEffect(() => {
+    const canonicalOrigin = window.location.hostname.endsWith('hovie.site')
+      ? window.location.origin
+      : 'https://hovie.site';
+    const baseUrl = canonicalOrigin + (window.location.pathname === '/' ? '/' : window.location.pathname);
+    const ogImageUrl = `${canonicalOrigin}/og-image.jpg`;
+    const pageTitle = showPrivacy
+      ? 'Privacy Policy — HOVIE'
+      : 'HOVIE — Free 4K HDR Movies & TV Shows App';
+    const pageDescription = showPrivacy
+      ? 'Read the HOVIE Privacy Policy. Learn how HOVIE protects your privacy with zero accounts, zero ad trackers, and local-only playback data.'
+      : 'Download HOVIE for Android to stream 4K HDR movies, Hindi hits, and global TV shows with zero subscriptions, zero ad breaks, and offline playback.';
+
+    document.title = pageTitle;
+
+    const canonical = document.getElementById('canonical-link') as HTMLLinkElement | null;
+    if (canonical) canonical.href = baseUrl;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.content = content;
+    };
+
+    setMeta('meta[name="description"]', pageDescription);
+    setMeta('meta[property="og:url"]', baseUrl);
+    setMeta('meta[property="og:title"]', pageTitle);
+    setMeta('meta[property="og:description"]', pageDescription);
+    setMeta('meta[property="og:image"]', ogImageUrl);
+    setMeta('meta[name="twitter:title"]', pageTitle);
+    setMeta('meta[name="twitter:description"]', pageDescription);
+    setMeta('meta[name="twitter:image"]', ogImageUrl);
+
+    const ldNode = document.getElementById('hovie-jsonld');
+    if (ldNode?.textContent) {
+      try {
+        const parsed = JSON.parse(ldNode.textContent) as {
+          '@graph'?: Array<Record<string, unknown>>;
+        };
+        if (Array.isArray(parsed['@graph'])) {
+          parsed['@graph'].forEach((entry) => {
+            if (entry['@type'] === 'SoftwareApplication') {
+              entry.url = baseUrl;
+              entry.image = ogImageUrl;
+              if (updateConfig.versionName) {
+                entry.softwareVersion = updateConfig.versionName;
+              }
+            } else if (entry['@type'] === 'WebSite') {
+              entry.url = baseUrl;
+            }
+          });
+          ldNode.textContent = JSON.stringify(parsed);
+        }
+      } catch {
+        // Keep static JSON-LD intact if parsing fails
+      }
+    }
+  }, [showPrivacy, updateConfig.versionName]);
+
   const progressBarRef = useRef<HTMLDivElement>(null);
   const savedScrollYRef = useRef(0);
   const toastTimerRef = useRef<number | null>(null);
